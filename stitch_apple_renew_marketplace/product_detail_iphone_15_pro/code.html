@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>iPhone 15 Pro | EcoLoop AI - Circular Economy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-tertiary-container": "#8fffae",
+                  "on-primary-container": "#dfe8ff",
+                  "tertiary-fixed": "#66fe9c",
+                  "tertiary-container": "#00783d",
+                  "on-primary-fixed-variant": "#00458e",
+                  "surface-container-highest": "#e2e2e4",
+                  "error-container": "#ffdad6",
+                  "on-secondary-container": "#636264",
+                  "on-surface": "#1a1c1d",
+                  "inverse-surface": "#2f3132",
+                  "primary-fixed-dim": "#aac7ff",
+                  "surface-dim": "#d9dadc",
+                  "outline": "#727784",
+                  "on-surface-variant": "#414753",
+                  "surface-tint": "#005cba",
+                  "surface": "#f9f9fb",
+                  "primary": "#004e9f",
+                  "surface-bright": "#f9f9fb",
+                  "tertiary": "#005d2e",
+                  "secondary": "#5f5e60",
+                  "surface-container-lowest": "#ffffff",
+                  "on-secondary-fixed": "#1b1b1d",
+                  "on-error": "#ffffff",
+                  "inverse-on-surface": "#f0f0f2",
+                  "error": "#ba1a1a",
+                  "on-error-container": "#93000a",
+                  "surface-container-low": "#f3f3f5",
+                  "on-primary-fixed": "#001b3e",
+                  "primary-container": "#0066cc",
+                  "secondary-fixed-dim": "#c8c6c8",
+                  "tertiary-fixed-dim": "#44e183",
+                  "background": "#f9f9fb",
+                  "on-tertiary": "#ffffff",
+                  "on-tertiary-fixed": "#00210d",
+                  "on-background": "#1a1c1d",
+                  "surface-container-high": "#e8e8ea",
+                  "on-tertiary-fixed-variant": "#005228",
+                  "on-primary": "#ffffff",
+                  "on-secondary": "#ffffff",
+                  "surface-variant": "#e2e2e4",
+                  "secondary-fixed": "#e4e2e4",
+                  "outline-variant": "#c1c6d5",
+                  "secondary-container": "#e2dfe1",
+                  "inverse-primary": "#aac7ff",
+                  "surface-container": "#eeeef0",
+                  "primary-fixed": "#d7e3ff",
+                  "on-secondary-fixed-variant": "#474649"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "stack-lg": "32px",
+                  "margin-mobile": "20px",
+                  "container-max": "1280px",
+                  "stack-md": "16px",
+                  "section-padding": "80px",
+                  "stack-sm": "8px",
+                  "margin-desktop": "64px",
+                  "gutter": "24px"
+          },
+          "fontFamily": {
+                  "body-lg": ["Inter"],
+                  "label-sm": ["Inter"],
+                  "headline-lg": ["Inter"],
+                  "body-md": ["Inter"],
+                  "display-lg": ["Inter"],
+                  "display-lg-mobile": ["Inter"],
+                  "label-md": ["Inter"],
+                  "headline-md": ["Inter"]
+          },
+          "fontSize": {
+                  "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                  "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                  "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                  "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                  "display-lg": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                  "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                  "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { background-color: #f9f9fb; color: #1a1c1d; }
+    .glass-header { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .product-image-container { aspect-ratio: 4/5; }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e2e4; border-radius: 10px; }
+    .transition-all-slow { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+  </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary/20">
+<!-- TopNavBar -->
+<nav class="fixed top-0 z-50 w-full bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-16">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">EcoLoop AI</div>
+<div class="hidden md:flex items-center gap-stack-lg">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" href="#">Marketplace</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" href="#">Sustainability</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" href="#">Inventory</a>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="p-2 hover:opacity-80 transition-opacity"><span class="material-symbols-outlined text-on-surface">search</span></button>
+<button class="p-2 hover:opacity-80 transition-opacity"><span class="material-symbols-outlined text-on-surface">account_circle</span></button>
+<button class="p-2 hover:opacity-80 transition-opacity relative">
+<span class="material-symbols-outlined text-on-surface">shopping_bag</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-section-padding max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Breadcrumbs -->
+<nav class="mb-stack-lg flex gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span>Marketplace</span>
+<span>/</span>
+<span>iPhone</span>
+<span>/</span>
+<span class="text-on-surface">iPhone 15 Pro</span>
+</nav>
+<!-- Product Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Gallery Column -->
+<div class="lg:col-span-7 space-y-stack-md">
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low product-image-container group">
+<img alt="iPhone 15 Pro Titanium" class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105" data-alt="A premium close-up studio shot of a refurbished iPhone 15 Pro in Natural Titanium, showcasing its sleek brushed metal edges and sophisticated triple-lens camera system. The lighting is soft and professional, highlighting the refined textures and minimalist Apple-inspired aesthetic. The background is a clean, neutral Athens Gray that emphasizes the product's high-end, premium quality in a bright, modern environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3gjIcK1sdjCJ3rzUayIUto_ApcruIVmluKhEkzMbsefkjlZ4FffPEq_swcqm44ez0yI8ew8xsbZhjBmnpABtNbX_ihM2Noev6FJfphaXfmkoqjBcU5BgbEDFwq9LR_auNrREYt6Ciy10muJGPveLeOOk9qR0v8bVA8JLocV1kYrhiagn2Hb3lt_b0vUQOic5RidGeT8euxCCao62djHdq21d9VoKQzSP2yGb2DV80BMnqshBm6NAcvl2sYr36Wanp24EcUbmGIefR"/>
+<div class="absolute top-4 left-4 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full border border-outline-variant/30 flex items-center gap-1">
+<span class="material-symbols-outlined text-tertiary text-[18px]" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="font-label-sm text-label-sm text-on-surface">Eco-Certified</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-stack-md">
+<div class="rounded-lg overflow-hidden bg-surface-container h-32 cursor-pointer hover:ring-2 ring-primary transition-all">
+<img alt="iPhone Detail" class="w-full h-full object-cover" data-alt="A detailed macro shot focusing on the high-quality titanium frame and the Action Button of an iPhone 15 Pro. The light catches the subtle grain of the metal, creating a sense of precision and tactile luxury. The image is rendered with a cool, professional tone, aligning with a high-end refurbished electronics marketplace aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFQPM41dtM1JX12SYxVNb5jS_JJwNDR2LboU2GwRM6YBGfvOtL9Xs4HPdtMco30_lQCLceC4AXxeWNv9_EsewNaqoPKENioFdhAqUmHBsmzcCskV3fu6T6X9C-iXKvGQz15R0aGeLkdTBR9tGfjXfDRziwfF9Q22BI--p0DjdbN8KmAEeRYN3ajwseFA7AxGBXhsIMzkI-LtlFodLuSUOsNDZf3S0CiZkSC7R8UdQy6exYdqModuMF_rQyRQc7mWoUeHRUh5Y9AAEn"/>
+</div>
+<div class="rounded-lg overflow-hidden bg-surface-container h-32 cursor-pointer hover:ring-2 ring-primary transition-all">
+<img alt="iPhone Display" class="w-full h-full object-cover" data-alt="A high-contrast shot of the iPhone 15 Pro's Super Retina XDR display, showcasing deep blacks and vibrant colors. The screen is pristine, highlighting the quality of the refurbishment process. The shot is angled to show the thin bezels and the sophisticated dynamic island at the top, presented in a bright, airy studio lighting setup." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7zz5_GbW7mdFc9mFJIL-_kP-2IoxjWfwr079NihlzrpdYpliN8R-wGKQlpOQxY0oz9z6KU9FMmEwOxgP3EIrUC15kl00o-fqgm2m4LNyUJ2zd8KqWuzVadH7Y3sIONwFGldgAdB_4-QecUQJSnNq_xquNXC5JBaZwxRHDEgczf3I7MmayMoATXxZDD4nd2J4EJJ53tqAb0kRDAjlweUAY4QjjCgyYjmTAsuCTGXVfZjERnIGrIh_Wcju0Qlt5xfmcG5_S-qIuvZWB"/>
+</div>
+<div class="rounded-lg overflow-hidden bg-surface-container h-32 flex items-center justify-center border-2 border-dashed border-outline-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-outline text-[32px]">view_in_ar</span>
+</div>
+</div>
+</div>
+<!-- Content Column -->
+<div class="lg:col-span-5 flex flex-col">
+<div class="sticky top-24">
+<header class="mb-stack-lg">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">iPhone 15 Pro</h1>
+<p class="text-on-surface-variant font-body-md text-body-md">Refurbished Titanium. Powerful. Sustainable.</p>
+</header>
+<!-- Sustainability Score Card -->
+<div class="p-6 rounded-xl bg-tertiary-container/10 border border-tertiary-container/20 mb-stack-lg flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-tertiary">Circular Impact Score: 9.4/10</p>
+<p class="font-headline-md text-headline-md text-on-surface">Saved 25kg of CO₂</p>
+</div>
+</div>
+<!-- Configuration -->
+<div class="space-y-stack-lg mb-stack-lg">
+<div>
+<label class="font-label-md text-label-md text-on-surface mb-stack-sm block">Condition</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-3 px-2 border-2 border-primary rounded-lg text-center bg-primary/5 transition-all">
+<span class="block font-label-md text-label-md text-primary">Excellent</span>
+<span class="block text-[10px] text-on-primary-fixed-variant">Like New</span>
+</button>
+<button class="py-3 px-2 border border-outline-variant rounded-lg text-center hover:border-primary transition-all">
+<span class="block font-label-md text-label-md text-on-surface">Good</span>
+<span class="block text-[10px] text-on-surface-variant">Light Wear</span>
+</button>
+<button class="py-3 px-2 border border-outline-variant rounded-lg text-center hover:border-primary transition-all">
+<span class="block font-label-md text-label-md text-on-surface">Fair</span>
+<span class="block text-[10px] text-on-surface-variant">Visible Use</span>
+</button>
+</div>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface mb-stack-sm block">Storage</label>
+<div class="flex gap-2">
+<button class="px-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md hover:border-primary transition-all">128GB</button>
+<button class="px-4 py-2 border-2 border-primary rounded-lg font-label-md text-label-md text-primary bg-primary/5">256GB</button>
+<button class="px-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md hover:border-primary transition-all">512GB</button>
+</div>
+</div>
+</div>
+<!-- Price and Action -->
+<div class="pt-stack-lg border-t border-outline-variant">
+<div class="flex justify-between items-end mb-stack-md">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant line-through">$1,099.00</p>
+<p class="font-display-lg-mobile md:font-display-lg text-on-surface">$849.00</p>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-tertiary">Tax included</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Free 2-day Shipping</p>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 bg-primary text-on-primary py-4 rounded-xl font-label-md text-label-md hover:bg-primary-container transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+                Add to Bag
+              </button>
+<button class="w-14 h-14 border border-outline-variant rounded-xl flex items-center justify-center hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">favorite</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Tabs Section -->
+<div class="mt-section-padding border-t border-outline-variant pt-stack-lg">
+<div class="flex border-b border-outline-variant mb-stack-lg overflow-x-auto no-scrollbar">
+<button class="px-6 py-4 font-label-md text-label-md text-primary border-b-2 border-primary whitespace-nowrap">Technical Specs</button>
+<button class="px-6 py-4 font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors">Sustainability Report</button>
+<button class="px-6 py-4 font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors">Refurbishment Log</button>
+<button class="px-6 py-4 font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors">Customer Reviews (128)</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-stack-md">Display</h3>
+<ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<li class="flex justify-between border-b border-outline-variant pb-2"><span>Type</span> <span class="text-on-surface">LTPO Super Retina XDR</span></li>
+<li class="flex justify-between border-b border-outline-variant pb-2"><span>Size</span> <span class="text-on-surface">6.1 inches</span></li>
+<li class="flex justify-between border-b border-outline-variant pb-2"><span>Resolution</span> <span class="text-on-surface">1179 x 2556 pixels</span></li>
+<li class="flex justify-between border-b border-outline-variant pb-2"><span>Refresh Rate</span> <span class="text-on-surface">120Hz ProMotion</span></li>
+</ul>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-stack-md">Performance</h3>
+<ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<li class="flex justify-between border-b border-outline-variant pb-2"><span>Chipset</span> <span class="text-on-surface">Apple A17 Pro (3nm)</span></li>
+<li class="flex justify-between border-b border-outline-variant pb-2"><span>CPU</span> <span class="text-on-surface">6-core</span></li>
+<li class="flex justify-between border-b border-outline-variant pb-2"><span>GPU</span> <span class="text-on-surface">Apple GPU (6-core)</span></li>
+<li class="flex justify-between border-b border-outline-variant pb-2"><span>Neural Engine</span> <span class="text-on-surface">16-core</span></li>
+</ul>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-stack-md">Camera</h3>
+<ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<li class="flex justify-between border-b border-outline-variant pb-2"><span>Main</span> <span class="text-on-surface">48 MP, f/1.8</span></li>
+<li class="flex justify-between border-b border-outline-variant pb-2"><span>Telephoto</span> <span class="text-on-surface">12 MP, 3x zoom</span></li>
+<li class="flex justify-between border-b border-outline-variant pb-2"><span>Ultrawide</span> <span class="text-on-surface">12 MP, 120˚</span></li>
+<li class="flex justify-between border-b border-outline-variant pb-2"><span>Video</span> <span class="text-on-surface">4K @ 60fps, ProRes</span></li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-section-padding max-w-container-max mx-auto">
+<div class="space-y-stack-md">
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">EcoLoop AI</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Circular Economy Powered by Intelligence.</p>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<h4 class="font-label-md text-label-md text-on-surface mb-2">Shop</h4>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Trade-in Program</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Marketplace</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Refurbishment Process</a>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<h4 class="font-label-md text-label-md text-on-surface mb-2">Transparency</h4>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Eco-Impact Report</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Sustainability Metrics</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<h4 class="font-label-md text-label-md text-on-surface mb-2">Support</h4>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Help Center</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Warranty Details</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+</div>
+</div>
+<div class="px-margin-desktop py-6 border-t border-outline-variant/30 text-center text-on-surface-variant font-label-sm text-label-sm">
+      © 2024 EcoLoop AI. Circular Economy Powered by Intelligence.
+    </div>
+</footer>
+<script>
+    // Simple micro-interaction for storage and condition selection
+    document.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        if (this.parentElement.classList.contains('grid') || this.parentElement.classList.contains('flex')) {
+          this.parentElement.querySelectorAll('button').forEach(b => {
+            b.classList.remove('border-primary', 'text-primary', 'bg-primary/5', 'border-2');
+            b.classList.add('border-outline-variant', 'text-on-surface');
+            b.classList.remove('text-primary');
+          });
+          this.classList.add('border-primary', 'text-primary', 'bg-primary/5', 'border-2');
+          this.classList.remove('border-outline-variant', 'text-on-surface');
+        }
+      });
+    });
+
+    // Sticky header scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 20) {
+        nav.classList.add('shadow-sm');
+      } else {
+        nav.classList.remove('shadow-sm');
+      }
+    });
+  </script>
+</body></html>

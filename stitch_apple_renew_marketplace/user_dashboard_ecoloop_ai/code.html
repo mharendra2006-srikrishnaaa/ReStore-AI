@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard | EcoLoop AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#8fffae",
+                        "on-primary-container": "#dfe8ff",
+                        "tertiary-fixed": "#66fe9c",
+                        "tertiary-container": "#00783d",
+                        "on-primary-fixed-variant": "#00458e",
+                        "surface-container-highest": "#e2e2e4",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#636264",
+                        "on-surface": "#1a1c1d",
+                        "inverse-surface": "#2f3132",
+                        "primary-fixed-dim": "#aac7ff",
+                        "surface-dim": "#d9dadc",
+                        "outline": "#727784",
+                        "on-surface-variant": "#414753",
+                        "surface-tint": "#005cba",
+                        "surface": "#f9f9fb",
+                        "primary": "#004e9f",
+                        "surface-bright": "#f9f9fb",
+                        "tertiary": "#005d2e",
+                        "secondary": "#5f5e60",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#1b1b1d",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f0f0f2",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f3f5",
+                        "on-primary-fixed": "#001b3e",
+                        "primary-container": "#0066cc",
+                        "secondary-fixed-dim": "#c8c6c8",
+                        "tertiary-fixed-dim": "#44e183",
+                        "background": "#f9f9fb",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#00210d",
+                        "on-background": "#1a1c1d",
+                        "surface-container-high": "#e8e8ea",
+                        "on-tertiary-fixed-variant": "#005228",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e2e2e4",
+                        "secondary-fixed": "#e4e2e4",
+                        "outline-variant": "#c1c6d5",
+                        "secondary-container": "#e2dfe1",
+                        "inverse-primary": "#aac7ff",
+                        "surface-container": "#eeeef0",
+                        "primary-fixed": "#d7e3ff",
+                        "on-secondary-fixed-variant": "#474649"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "margin-mobile": "20px",
+                        "container-max": "1280px",
+                        "stack-md": "16px",
+                        "section-padding": "80px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f3f5;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+        .sidebar-active {
+            background-color: #0066cc;
+            color: white;
+        }
+    </style>
+</head>
+<body class="text-on-background min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface/80 glass-header sticky top-0 z-50 border-b border-outline-variant h-16 flex items-center">
+<div class="flex justify-between items-center w-full px-6 md:px-16 max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">EcoLoop AI</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" href="#">Marketplace</a>
+<a class="text-primary font-semibold border-b-2 border-primary font-label-md text-label-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" href="#">Sustainability</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" href="#">Inventory</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:opacity-80 transition-opacity"><span class="material-symbols-outlined">search</span></button>
+<button class="p-2 hover:opacity-80 transition-opacity"><span class="material-symbols-outlined">shopping_bag</span></button>
+<div class="w-8 h-8 rounded-full bg-secondary-container overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLjqn877gOyLebfRLCasaaJ495UDjdX2CpUkUKth2zw72XlY6nPugOF2K9Bk_zNdvoXGBPAZfQXMdP8rx7Abcy9mUKDp5PB3sIkFluBDl3CcjiEit292mr98BExStQ9XJb39VxPRYhzFc0dJaK62dZgqabEix0VeU21TOZWaE0RqrdeD5aCckA6ppeYnpqbiVL4cm_ZU4Z-hw6xVG3ijXcSDxek4NbK5f0-rfYNgSM7JkeEruxHmCE4NghSyCP4ru6g0JnQAJIKkbl"/>
+</div>
+</div>
+</div>
+</header>
+<div class="max-w-container-max mx-auto px-6 md:px-16 py-10 flex flex-col md:flex-row gap-8">
+<!-- Sidebar Navigation -->
+<aside class="w-full md:w-64 shrink-0">
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl sidebar-active font-label-md text-label-md group transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                    Overview
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">package_2</span>
+                    Orders
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">sell</span>
+                    My Listings
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">chat_bubble</span>
+                    Messages
+                    <span class="ml-auto bg-primary text-on-primary text-[10px] px-1.5 py-0.5 rounded-full">3</span>
+</a>
+<div class="py-4">
+<div class="h-px bg-outline-variant w-full"></div>
+</div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+                    Settings
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+                    Support
+                </a>
+</div>
+<!-- Trade-in Promo -->
+<div class="mt-10 p-6 rounded-2xl bg-primary-container text-on-primary-container relative overflow-hidden group">
+<div class="relative z-10">
+<h4 class="font-headline-md text-[18px] font-bold mb-2">Trade &amp; Save</h4>
+<p class="font-label-md text-label-md opacity-90 mb-4">Upgrade to the latest tech while saving the planet.</p>
+<button class="bg-surface-container-lowest text-primary px-4 py-2 rounded-lg font-label-md text-label-md font-semibold transition-transform active:scale-95">Get Started</button>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-[100px] opacity-10 rotate-12 group-hover:rotate-0 transition-transform duration-500">eco</span>
+</div>
+</aside>
+<!-- Main Dashboard Content -->
+<main class="flex-grow space-y-8">
+<header>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Welcome back, Alex.</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Here's what's happening with your EcoLoop account today.</p>
+</header>
+<!-- Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Stat Card: Carbon -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant card-hover flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<span class="p-2 bg-tertiary-fixed-dim/20 rounded-lg">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">eco</span>
+</span>
+<span class="text-tertiary font-bold font-label-md text-label-md">+12% vs last mo</span>
+</div>
+<div>
+<div class="font-display-lg text-[32px] font-bold text-on-surface">142.5 kg</div>
+<div class="font-label-md text-label-md text-on-surface-variant">Carbon Footprint Saved</div>
+</div>
+</div>
+<!-- Stat Card: Active Listings -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant card-hover flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<span class="p-2 bg-primary-fixed/20 rounded-lg">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">sell</span>
+</span>
+</div>
+<div>
+<div class="font-display-lg text-[32px] font-bold text-on-surface">3</div>
+<div class="font-label-md text-label-md text-on-surface-variant">Active Resale Listings</div>
+</div>
+</div>
+<!-- Stat Card: Points -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant card-hover flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<span class="p-2 bg-secondary-fixed/20 rounded-lg">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">stars</span>
+</span>
+</div>
+<div>
+<div class="font-display-lg text-[32px] font-bold text-on-surface">1,240</div>
+<div class="font-label-md text-label-md text-on-surface-variant">EcoPoints Earned</div>
+</div>
+</div>
+</div>
+<!-- Dashboard Sections -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Recent Orders -->
+<section class="space-y-4">
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline-md text-headline-md">Recent Orders</h3>
+<a class="text-primary font-label-md text-label-md hover:underline" href="#">View all</a>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant overflow-hidden">
+<div class="divide-y divide-outline-variant">
+<!-- Order Item -->
+<div class="p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="w-16 h-16 rounded-xl bg-surface-container-high flex-shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A premium refurbished MacBook Air in a minimalist studio setting with soft lighting and pristine white background, highlighting the metallic finish and sleek industrial design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSGLKfenAtKX9kE5Dg1lj9kUTZezfVTx-WO-V_DZuZF_cHxdEaw3ZftRp8y7LEvsPLEjrmIsZERQ7kxO7DBAOBcJkxh6uFhMc4uOr8BX0Sq_EqQxL_8z3oP7HmXIaxMurqYAUsIZMrhb7Xd2hFrWzjkj90wGD6BIhiDpXWVB9REoErn-l9kMDQ7nNE2F9Ryo85QcHI0vABvBx4Gz1XmJ0uEWBCXUu3WsHQ8PpFX-51CHHfx3BCdiKXAbQwZ-cHGRqZTAyXAreoMtyF"/>
+</div>
+<div class="flex-grow">
+<div class="font-label-md text-label-md font-bold">MacBook Air M2</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Order #EL-92831 • Delivered May 12</div>
+</div>
+<div class="text-right">
+<div class="font-label-md text-label-md font-bold">$899.00</div>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-tertiary-fixed-dim/20 text-tertiary uppercase">Refurbished</span>
+</div>
+</div>
+<!-- Order Item -->
+<div class="p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="w-16 h-16 rounded-xl bg-surface-container-high flex-shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="An iPhone 13 Pro in Graphite finish, presented on a clean reflective surface with high-end architectural lighting. The scene is minimalist and professional, focusing on the high-quality optical glass and metal construction." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEGzKF60Z_vbs4SJKchGy_6aA9OwcRij7KR0jl7A0A6Qx_fiRSP_61grcBycxpLxxxZzGdoU2CSVXTWPv-ULCeXXkocUkcpXP-7vxFHUdXkCKvT_MEwjxYEi6HUYvFW0aCl6AxXfPXgKIfxHGuf4FN_9N0BXs9sN-njdWNpBTgV_0mJW28TnB0xhcaSvdCxv4QsaEzH9X9P8Ytj8WfU2QmsZdLIXmZXdOHzRD-LFctmEkG7NOG1qHPYthkQjV11t1BeQcqL7oPGyik"/>
+</div>
+<div class="flex-grow">
+<div class="font-label-md text-label-md font-bold">iPhone 13 Pro</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Order #EL-92750 • Shipped May 08</div>
+</div>
+<div class="text-right">
+<div class="font-label-md text-label-md font-bold">$649.00</div>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-secondary-container text-secondary uppercase">Processing</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Active Listings -->
+<section class="space-y-4">
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline-md text-headline-md">Active Listings</h3>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-full font-label-md text-label-md hover:opacity-90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                            New Listing
+                        </button>
+</div>
+<div class="space-y-3">
+<!-- Listing Card -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant flex items-center gap-4 card-hover">
+<div class="w-20 h-20 rounded-xl bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean, professionally photographed iPad Pro on a white wooden desk with soft natural light coming from the side. The image emphasizes a clean circular economy lifestyle with minimal electronics and organic textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIeHlRy6Wh39qc1dtHfM0QT1_xC8U_LmroyCAf3QZkhSCC_sGfqLAAWSk4wMMUVLbPf243MAltV6UTRYNBQ9UTWOysb4YNO413OLsR-j2xxfPpbk_v6m5LG-Bhc-5I7ZUZYab-QExHMwzvzQF0oxBTnyqhTW4bIZ_z7NRZlYlQ5ymtztl_7cMKYp-51zDHzbDraIYB0O6ya3spd-8DhcB6c3_AlNDqx3iA4jNbyyzoaOc_WHKbq03JEv9RS5TvCVy6aA2bHChfDrFx"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between mb-1">
+<span class="font-label-md text-label-md font-bold">iPad Pro 11" (2021)</span>
+<span class="font-label-md text-label-md font-bold">$520.00</span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="flex h-2 w-2 rounded-full bg-tertiary-fixed"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Live • 12 views • 2 watchers</span>
+</div>
+<div class="flex gap-2">
+<button class="text-primary font-label-sm text-label-sm border border-outline-variant px-3 py-1 rounded-lg hover:bg-primary-fixed transition-colors">Edit</button>
+<button class="text-on-surface-variant font-label-sm text-label-sm border border-outline-variant px-3 py-1 rounded-lg hover:bg-surface-container transition-colors">Boost</button>
+</div>
+</div>
+</div>
+<!-- Listing Card -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant flex items-center gap-4 card-hover opacity-75">
+<div class="w-20 h-20 rounded-xl bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="High-fidelity over-ear headphones placed on a minimalist charging stand. The lighting is moody and sophisticated, with deep shadows and soft highlights on the premium leather and aluminum components." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBINKvk93oG2-fToNPLx3pdvFTfAt3JlLWsA1hElwHEviMfeWnR4r3CwkMwRpLOoicVRLwpVLEIDjayKYIW78m0VA1kTRs__q_eI-0nJAGrbvwqOlXwKIRtdP-yTtW6SMGctwR_8pjWBQoff0aSzu1W18GYeSHwNHzPflutSZBPyIL5gn9VDdl7hKrHTKM4fsMV86Vm8gQQySwr7K_rSFcL4uy7YTRshRn8p6Pzlo7HMgRZPSLQN_KRfrWhZT3tOUwIiCE4lN2PfRJQ"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between mb-1">
+<span class="font-label-md text-label-md font-bold">Studio Headphones</span>
+<span class="font-label-md text-label-md font-bold">$185.00</span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="flex h-2 w-2 rounded-full bg-error"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Reviewing • Circular Check in progress</span>
+</div>
+<div class="flex gap-2">
+<button class="text-on-surface-variant font-label-sm text-label-sm border border-outline-variant px-3 py-1 rounded-lg cursor-not-allowed">Pending Approval</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Impact Visualization Section -->
+<section class="bg-surface-container-low rounded-3xl p-8 relative overflow-hidden border border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center relative z-10">
+<div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold uppercase tracking-widest mb-4 block">Sustainability Insights</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Your Impact Dashboard</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">By choosing refurbished and trading in your old devices, you've saved 4 trees worth of carbon and diverted 12kg of e-waste from landfills this year.</p>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-xl font-label-md text-label-md font-semibold transition-transform active:scale-95 shadow-lg shadow-primary/20">Download Eco-Report</button>
+<button class="bg-surface-container-lowest text-on-surface border border-outline-variant px-6 py-3 rounded-xl font-label-md text-label-md font-semibold hover:bg-surface transition-colors">Compare Stats</button>
+</div>
+</div>
+<div class="aspect-square bg-surface-container-highest rounded-2xl flex items-center justify-center border border-outline-variant/30 overflow-hidden relative shadow-inner">
+<!-- Simulated Chart/Graphic -->
+<div class="absolute inset-0 bg-gradient-to-tr from-tertiary/5 to-primary/5 opacity-50"></div>
+<div class="relative flex flex-col items-center">
+<div class="w-48 h-48 rounded-full border-8 border-tertiary/20 flex items-center justify-center relative">
+<div class="w-48 h-48 rounded-full border-8 border-tertiary border-t-transparent absolute rotate-45 animate-[spin_3s_linear_infinite]"></div>
+<div class="text-center">
+<div class="text-display-lg text-[40px] font-bold text-on-surface">84%</div>
+<div class="text-label-sm text-on-surface-variant font-semibold">Green Score</div>
+</div>
+</div>
+<div class="mt-8 grid grid-cols-2 gap-4 w-full px-8">
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant">
+<div class="text-label-sm text-on-surface-variant">Energy Saved</div>
+<div class="text-headline-md text-[18px] font-bold text-tertiary">412 kWh</div>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant">
+<div class="text-label-sm text-on-surface-variant">Water Saved</div>
+<div class="text-headline-md text-[18px] font-bold text-primary">2.4k Liters</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Abstract Background Shapes -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-tertiary/5 rounded-full blur-3xl -mr-32 -mt-32"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -ml-32 -mb-32"></div>
+</section>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant mt-section-padding">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-6 md:px-16 py-section-padding max-w-container-max mx-auto">
+<div class="space-y-4">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">EcoLoop AI</span>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[200px]">Circular Economy Powered by Intelligence.</p>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md font-bold uppercase text-on-surface">Company</h4>
+<nav class="flex flex-col gap-2">
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors" href="#">Eco-Impact Report</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors" href="#">Refurbishment Process</a>
+</nav>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md font-bold uppercase text-on-surface">Support</h4>
+<nav class="flex flex-col gap-2">
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors" href="#">Trade-in Program</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors" href="#">Help Center</a>
+</nav>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md font-bold uppercase text-on-surface">Legal</h4>
+<nav class="flex flex-col gap-2">
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors" href="#">Terms of Use</a>
+</nav>
+</div>
+</div>
+<div class="px-6 md:px-16 py-8 border-t border-outline-variant max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 EcoLoop AI. All rights reserved.</p>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">public</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">hub</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">energy_savings_leaf</span>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and subtle dashboard logic
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Potential for adding dynamic shadows or subtle GSAP-like shifts
+            });
+        });
+    </script>
+</body></html>

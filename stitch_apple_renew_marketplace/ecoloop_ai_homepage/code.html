@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoLoop AI | Circular Economy Powered by Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#8fffae",
+                        "on-primary-container": "#dfe8ff",
+                        "tertiary-fixed": "#66fe9c",
+                        "tertiary-container": "#00783d",
+                        "on-primary-fixed-variant": "#00458e",
+                        "surface-container-highest": "#e2e2e4",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#636264",
+                        "on-surface": "#1a1c1d",
+                        "inverse-surface": "#2f3132",
+                        "primary-fixed-dim": "#aac7ff",
+                        "surface-dim": "#d9dadc",
+                        "outline": "#727784",
+                        "on-surface-variant": "#414753",
+                        "surface-tint": "#005cba",
+                        "surface": "#f9f9fb",
+                        "primary": "#004e9f",
+                        "surface-bright": "#f9f9fb",
+                        "tertiary": "#005d2e",
+                        "secondary": "#5f5e60",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#1b1b1d",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f0f0f2",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f3f5",
+                        "on-primary-fixed": "#001b3e",
+                        "primary-container": "#0066cc",
+                        "secondary-fixed-dim": "#c8c6c8",
+                        "tertiary-fixed-dim": "#44e183",
+                        "background": "#f9f9fb",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#00210d",
+                        "on-background": "#1a1c1d",
+                        "surface-container-high": "#e8e8ea",
+                        "on-tertiary-fixed-variant": "#005228",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e2e2e4",
+                        "secondary-fixed": "#e4e2e4",
+                        "outline-variant": "#c1c6d5",
+                        "secondary-container": "#e2dfe1",
+                        "inverse-primary": "#aac7ff",
+                        "surface-container": "#eeeef0",
+                        "primary-fixed": "#d7e3ff",
+                        "on-secondary-fixed-variant": "#474649"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "margin-mobile": "20px",
+                        "container-max": "1280px",
+                        "stack-md": "16px",
+                        "section-padding": "80px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #FFFFFF; color: #1D1D1F; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .frosted-nav { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .apple-shadow { box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.04); }
+        .bento-card { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease; }
+        .bento-card:hover { transform: scale(1.02); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 dark:bg-surface/80 backdrop-blur-md docked full-width top-0 sticky z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-16">
+<div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface">EcoLoop AI</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-surface-bright transition-colors font-label-md text-label-md" href="#">Marketplace</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-surface-bright transition-colors font-label-md text-label-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-surface-bright transition-colors font-label-md text-label-md" href="#">Sustainability</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-surface-bright transition-colors font-label-md text-label-md" href="#">Inventory</a>
+</div>
+<div class="flex items-center gap-5">
+<button class="hover:opacity-80 transition-opacity"><span class="material-symbols-outlined text-on-surface">search</span></button>
+<button class="hover:opacity-80 transition-opacity"><span class="material-symbols-outlined text-on-surface">shopping_bag</span></button>
+<button class="hover:opacity-80 transition-opacity"><span class="material-symbols-outlined text-on-surface">account_circle</span></button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative overflow-hidden pt-section-padding bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-4 text-[#1D1D1F]">
+                    As good as new.<br/><span class="text-primary">Better for the planet.</span>
+</h1>
+<p class="font-body-lg text-body-lg max-w-2xl mx-auto text-secondary mb-10">
+                    EcoLoop AI refurbishes premium tech with precision engineering and circular intelligence. Quality you trust, sustainability you deserve.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+<button class="bg-[#0066CC] text-white px-8 py-3 rounded-full font-label-md text-label-md hover:opacity-90 transition-all">Shop Marketplace</button>
+<button class="bg-white border border-outline-variant text-primary px-8 py-3 rounded-full font-label-md text-label-md hover:bg-surface-container-low transition-all">Learn how it works</button>
+</div>
+<div class="relative w-full max-w-5xl mx-auto mt-8">
+<img alt="Refurbished MacBook Pro" class="rounded-t-3xl apple-shadow object-cover w-full h-[300px] md:h-[500px]" data-alt="A high-end, silver refurbished MacBook Pro laptop sits elegantly on a minimalist white surface in a bright, airy studio. The lighting is soft and natural, emphasizing the sleek, metallic finish of the device and its pristine condition. The background is a clean, modern off-white, reflecting a premium light-mode aesthetic that communicates reliability and sophisticated technology in a professional environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAWBDKYN4FEwZ4vRUsA_uhIiMKE4_rWpf1dRMg0yLB0XBwkhsL22CM8VZjZKRFCq73WnY63crL7WeN1Yq6JzZ68HvMMQQUvv97bGOPI8P2NzXDQoNrxpR73M5Usp-69xsbtFC1NzjBV2kB0CPmqx83kS13j-OvDTUlb7OLzLGzcGbGydDj3TnfPqkq4eIc2XfkOVlRBTMtSmt6cdfHudsm1EWuN1T2QcEpoabp_ikb8CiM7x0yXrE_BEEh2C-hs3P-Mn0pdafNrGkj"/>
+</div>
+</div>
+</section>
+<!-- Featured Categories (Bento Grid) -->
+<section class="py-section-padding px-margin-desktop max-w-container-max mx-auto">
+<h2 class="font-headline-lg text-headline-lg mb-12">The latest. <span class="text-secondary">Explore refurbished excellence.</span></h2>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Large Card -->
+<div class="md:col-span-7 bg-[#000000] rounded-3xl overflow-hidden relative bento-card h-[480px] p-10 group cursor-pointer">
+<div class="relative z-10">
+<span class="text-on-primary-fixed-variant font-label-sm text-label-sm uppercase tracking-widest mb-4 block">iPhone 15 Pro</span>
+<h3 class="text-white font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-2">Titanium Strength.</h3>
+<p class="text-outline-variant font-body-md text-body-md">Refurbished to Grade A+ standards. Starting at $899.</p>
+</div>
+<img alt="iPhone 15 Pro Titanium" class="absolute bottom-0 right-0 w-[80%] h-auto object-cover translate-y-10 group-hover:translate-y-4 transition-transform duration-500" data-alt="Close-up macro shot of a sleek titanium-finished iPhone 15 Pro standing vertically on a dark reflective surface. Dramatic, moody lighting highlights the textured side rails and the precision of the lens housing. The color palette is composed of deep charcoals and metallic grays, creating a professional, high-end technology atmosphere that feels powerful and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5lZPY0kGJ8eWAwdX4lrtaAK4GtvRSWThm3YqgHUd7Cmpy-y91Xex4-q24_CY4KbvnxmxEPGaw9iIpLdMi3QIO8xE0XHdebodBxBahJh7VSFcGImUkuAGAXnfxmJWl2OE1LENblze9uOwjZL8xVqV24KPRccM89--_1nE4Ip6SJ3m596zAnlrgUpc_SIezbc8ZgC81eZ2qXlitv5L6lqvsrlT0WrJ90IgZGCkMCR0A8RyGGLGDU2QYE3EsOkFtAY6NJ1uccGTc5947"/>
+</div>
+<!-- Tall Card -->
+<div class="md:col-span-5 bg-surface-container-low rounded-3xl overflow-hidden relative bento-card h-[480px] p-10 group cursor-pointer">
+<div class="relative z-10">
+<span class="text-primary font-label-sm text-label-sm uppercase tracking-widest mb-4 block">Sustainability</span>
+<h3 class="text-on-surface font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-2">Better for the Earth.</h3>
+<button class="mt-4 bg-primary text-white px-6 py-2 rounded-full font-label-md text-label-md">See your impact</button>
+</div>
+<div class="absolute inset-0 z-0">
+
+</div>
+</div>
+<!-- Square Grid -->
+<div class="md:col-span-4 bg-white border border-outline-variant rounded-3xl overflow-hidden relative bento-card h-[400px] p-10 group cursor-pointer">
+<h3 class="text-on-surface font-headline-md text-headline-md mb-2">Laptops</h3>
+<p class="text-secondary font-body-md text-body-md">Work ready. Planet friendly.</p>
+<img alt="MacBook Category" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[90%] h-auto object-contain" data-alt="A premium silver MacBook laptop viewed from above on a clean, light gray surface. Minimalist workspace arrangement with a single green leaf beside the device to signify environmental sustainability. The lighting is crisp and clear, emphasizing the perfect condition of the refurbished product. The overall style is modern, airy, and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmHVKfgB_vdVzbi56LEJJVteBRTi708TXvv0QkXhvog1pbKNivhV0adtBQQ_AAjzlilXXYVlxszAUBqyIDZTgQ9XKORs-c6CHUdaJ5fjA5Tw5d30hA_jRTb1ZNZ-Gfoiux9bc4uRjK7jJtgMRGlvzoQdXIY7ZaBND3q3eHlQO6fG8UR9oTih1wvoFzn3TUdhIVSjpBQC-oRpE03ov6IQXQg3HN2xqMNDR3TntDZFAI9w5wlnfyzfS7Yr0x1dhRYxZC93agrkFo-i5m"/>
+</div>
+<div class="md:col-span-4 bg-white border border-outline-variant rounded-3xl overflow-hidden relative bento-card h-[400px] p-10 group cursor-pointer">
+<h3 class="text-on-surface font-headline-md text-headline-md mb-2">Watches</h3>
+<p class="text-secondary font-body-md text-body-md">Track your time and impact.</p>
+<img alt="Smartwatch Category" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-auto object-contain" data-alt="An elegant, refurbished silver smartwatch with a clean white sports band lying on a soft gray surface. Light reflects off the glass face of the watch, showing high detail and quality. The setting is bright and professional, following a minimalist light-mode aesthetic that suggests high performance and reliability for a health-conscious user." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNvczGb1VaF1kiCaviX9shaIzKcIEwO7eVuKqrzheW0le4r1PnTx83JHoMZj_6SojCHAjiLbvvqgA9nylcTMjfp3zcxy-HAeDMddZ5zyHOJkhi86jMayyJieXa96eJYkSIlauB1gko-YDhMv-mbkRmXHBXCeXAt1EkkPK0aNOc7UFHZsvLtVRZnucKcaSCruFdpZ-NGRlTVibwSN46IeApyD0N8cJ-nIEICaWFYXStERcEuG4VFCFivI0iHGQ3VKEuhR7qoWG4-UEH"/>
+</div>
+<div class="md:col-span-4 bg-surface-container-highest rounded-3xl overflow-hidden relative bento-card h-[400px] p-10 group cursor-pointer">
+<h3 class="text-on-surface font-headline-md text-headline-md mb-2">Accessories</h3>
+<p class="text-secondary font-body-md text-body-md">Complete the ecosystem.</p>
+<img alt="Accessories" class="absolute bottom-10 left-1/2 -translate-x-1/2 w-[70%] h-auto object-contain" data-alt="High-fidelity white over-ear headphones placed on a minimalist wooden stand in a bright, modern room. Soft shadows fall across the scene, creating a sense of calm and premium quality. The palette is dominated by whites, light woods, and soft grays, reinforcing a high-end consumer technology brand identity that values both design and sustainability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJugurNuLBwO6Tl6D6LmEv_4L44mHR7VXNuM56XABGW7I8JBTHZgEFyutDkM5x83L1Q_esdAkfd1cxM9OHHFDe6VqKpcTtgfx2nsm2oLDKqePVWAcy2BRJeypNzZsaT_zYbmZqk232JcaUr5oxSunYS4SOCQSCDvBTtizkHuK_vWo0SjtnHT6-Pfnr9itJfk6rNhMKdb7WtzQCb4_RAVGe6x6LQxlbDq9COimqlI7Z394KVoSPuzMLzD6UqIYl4NXy-yqli-Qpb6VQ"/>
+</div>
+</div>
+</section>
+<!-- How it Works Section -->
+<section class="bg-surface-container-low py-section-padding">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg mb-4">The EcoLoop Process</h2>
+<p class="font-body-lg text-body-lg text-secondary max-w-xl mx-auto">From trade-in to your doorstep, we manage every step with precision and transparency.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center apple-shadow mb-6">
+<span class="material-symbols-outlined text-primary text-3xl">biotech</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-3">Assess</h4>
+<p class="font-body-md text-body-md text-secondary">Every device undergoes a rigorous 90-point AI-driven diagnostic to ensure internal integrity.</p>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center apple-shadow mb-6">
+<span class="material-symbols-outlined text-primary text-3xl">build_circle</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-3">Refurbish</h4>
+<p class="font-body-md text-body-md text-secondary">Certified engineers replace components with OEM parts, restoring devices to factory-fresh status.</p>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center apple-shadow mb-6">
+<span class="material-symbols-outlined text-primary text-3xl">eco</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-3">Relove</h4>
+<p class="font-body-md text-body-md text-secondary">Extend the lifecycle of technology and reduce e-waste. Circular economy at its finest.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Impact Section -->
+<section class="py-section-padding">
+<div class="max-w-container-max mx-auto px-margin-desktop bg-[#1D1D1F] rounded-[40px] p-12 md:p-20 text-white overflow-hidden relative">
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 items-center gap-12">
+<div>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6 leading-tight">Your impact, <br/><span class="text-tertiary-fixed-dim">by the numbers.</span></h2>
+<p class="font-body-lg text-body-lg text-outline-variant mb-10 max-w-md">Every purchase at EcoLoop AI contributes to a measurable reduction in global e-waste and carbon emissions.</p>
+<div class="grid grid-cols-2 gap-8">
+<div>
+<div class="text-4xl font-bold mb-1 text-primary-fixed-dim">500k+</div>
+<div class="font-label-md text-label-md text-secondary-fixed-dim">Devices Saved</div>
+</div>
+<div>
+<div class="text-4xl font-bold mb-1 text-tertiary-fixed-dim">12.4k</div>
+<div class="font-label-md text-label-md text-secondary-fixed-dim">Tons of CO2 Saved</div>
+</div>
+</div>
+</div>
+<div class="relative flex justify-center">
+<div class="w-full aspect-square max-w-md relative">
+
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-highest border-t border-outline-variant dark:border-outline">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-section-padding max-w-container-max mx-auto">
+<div class="col-span-1">
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-on-surface mb-6">EcoLoop AI</div>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-outline">Driving the world toward a circular tech economy through intelligence and design.</p>
+</div>
+<div class="flex flex-col gap-3">
+<h5 class="font-label-sm text-label-sm font-bold text-on-surface mb-2 uppercase">Programs</h5>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary transition-colors font-label-md text-label-md" href="#">Eco-Impact Report</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary transition-colors font-label-md text-label-md" href="#">Refurbishment Process</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary transition-colors font-label-md text-label-md" href="#">Trade-in Program</a>
+</div>
+<div class="flex flex-col gap-3">
+<h5 class="font-label-sm text-label-sm font-bold text-on-surface mb-2 uppercase">Support</h5>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary transition-colors font-label-md text-label-md" href="#">Help Center</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary transition-colors font-label-md text-label-md" href="#">Shipping &amp; Returns</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary transition-colors font-label-md text-label-md" href="#">Contact Us</a>
+</div>
+<div class="flex flex-col gap-3">
+<h5 class="font-label-sm text-label-sm font-bold text-on-surface mb-2 uppercase">Legal</h5>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary transition-colors font-label-md text-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary transition-colors font-label-md text-label-md" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary transition-colors font-label-md text-label-md" href="#">Cookie Settings</a>
+</div>
+</div>
+<div class="px-margin-desktop py-8 border-t border-outline-variant max-w-container-max mx-auto text-center md:text-left">
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline opacity-60">© 2024 EcoLoop AI. Circular Economy Powered by Intelligence. All rights reserved.</span>
+</div>
+</footer>
+<script>
+        // Simple intersection observer for subtle fade-in effects
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.bento-card').forEach(el => {
+            el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

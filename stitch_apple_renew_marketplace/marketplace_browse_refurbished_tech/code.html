@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Marketplace | EcoLoop AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#8fffae",
+                        "on-primary-container": "#dfe8ff",
+                        "tertiary-fixed": "#66fe9c",
+                        "tertiary-container": "#00783d",
+                        "on-primary-fixed-variant": "#00458e",
+                        "surface-container-highest": "#e2e2e4",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#636264",
+                        "on-surface": "#1a1c1d",
+                        "inverse-surface": "#2f3132",
+                        "primary-fixed-dim": "#aac7ff",
+                        "surface-dim": "#d9dadc",
+                        "outline": "#727784",
+                        "on-surface-variant": "#414753",
+                        "surface-tint": "#005cba",
+                        "surface": "#f9f9fb",
+                        "primary": "#004e9f",
+                        "surface-bright": "#f9f9fb",
+                        "tertiary": "#005d2e",
+                        "secondary": "#5f5e60",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#1b1b1d",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f0f0f2",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f3f5",
+                        "on-primary-fixed": "#001b3e",
+                        "primary-container": "#0066cc",
+                        "secondary-fixed-dim": "#c8c6c8",
+                        "tertiary-fixed-dim": "#44e183",
+                        "background": "#f9f9fb",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#00210d",
+                        "on-background": "#1a1c1d",
+                        "surface-container-high": "#e8e8ea",
+                        "on-tertiary-fixed-variant": "#005228",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e2e2e4",
+                        "secondary-fixed": "#e4e2e4",
+                        "outline-variant": "#c1c6d5",
+                        "secondary-container": "#e2dfe1",
+                        "inverse-primary": "#aac7ff",
+                        "surface-container": "#eeeef0",
+                        "primary-fixed": "#d7e3ff",
+                        "on-secondary-fixed-variant": "#474649"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "margin-mobile": "20px",
+                        "container-max": "1280px",
+                        "stack-md": "16px",
+                        "section-padding": "80px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9fb;
+            color: #1a1c1d;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .backdrop-blur-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .product-card {
+            transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.4s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .product-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Navigation Bar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant dark:border-outline docked full-width top-0 sticky z-50 h-16">
+<nav class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-full">
+<div class="flex items-center gap-12">
+<a class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface" href="#">EcoLoop AI</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary dark:text-primary-fixed-dim font-semibold border-b-2 border-primary font-label-md text-label-md py-5 h-16 flex items-center" href="marketplace.html">Marketplace</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-surface-bright transition-colors font-label-md text-label-md py-5 h-16 flex items-center" href="#">Dashboard</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-surface-bright transition-colors font-label-md text-label-md py-5 h-16 flex items-center" href="#">Sustainability</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-surface-bright transition-colors font-label-md text-label-md py-5 h-16 flex items-center" href="#">Inventory</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity" data-icon="search">search</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity" data-icon="shopping_bag">shopping_bag</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity" data-icon="account_circle">account_circle</button>
+</div>
+</nav>
+</header>
+<main class="max-w-container-max mx-auto px-margin-desktop py-12">
+<!-- Hero Header -->
+<div class="mb-12">
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight mb-2">Store. <span class="text-on-surface-variant/60">The best way to buy refurbished technology.</span></h1>
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mt-8">
+<div class="flex items-center gap-8 overflow-x-auto hide-scrollbar pb-4 md:pb-0 w-full md:w-auto">
+<!-- Category Shortcuts (Apple Style) -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer shrink-0">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary text-3xl">laptop_mac</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Laptops</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer shrink-0">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary text-3xl">smartphone</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Phones</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer shrink-0">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary text-3xl">tablet_mac</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Tablets</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer shrink-0">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary text-3xl">watch</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Watches</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer shrink-0">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary text-3xl">headphones</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Audio</span>
+</div>
+</div>
+<div class="mt-6 md:mt-0 flex gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-primary">eco</span>
+<span>4.2 Tons of CO2 saved this month</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Sidebar Filters -->
+<aside class="w-full lg:w-64 shrink-0 space-y-8">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-4">Category</h3>
+<div class="space-y-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">MacBook Pro</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">iPhone 15 Series</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">iPad Air</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Apple Watch Ultra</span>
+</label>
+</div>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-4">Condition</h3>
+<div class="space-y-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 border-outline-variant text-primary focus:ring-primary" name="condition" type="radio"/>
+<span class="font-body-md text-body-md text-on-surface">Pristine</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 border-outline-variant text-primary focus:ring-primary" name="condition" type="radio"/>
+<span class="font-body-md text-body-md text-on-surface">Very Good</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 border-outline-variant text-primary focus:ring-primary" name="condition" type="radio"/>
+<span class="font-body-md text-body-md text-on-surface">Good</span>
+</label>
+</div>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-4">Price Range</h3>
+<div class="space-y-4">
+<input class="w-full h-1 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary" max="3000" min="200" step="50" type="range"/>
+<div class="flex justify-between font-label-md text-label-md text-on-surface-variant">
+<span>$200</span>
+<span>$3000</span>
+</div>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full py-3 bg-secondary-container text-on-secondary-fixed-variant font-label-md text-label-md rounded-lg hover:opacity-80 transition-opacity">Reset Filters</button>
+</div>
+</aside>
+<!-- Product Grid -->
+<div class="flex-1">
+<div class="flex justify-between items-center mb-8">
+<p class="font-body-md text-body-md text-on-surface-variant">Showing 24 products in <span class="text-on-surface font-semibold">Laptops</span></p>
+<select class="bg-transparent border-none font-label-md text-label-md text-on-surface-variant focus:ring-0 cursor-pointer">
+<option>Sort by: Featured</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>Newest Arrivals</option>
+</select>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Product Card 1 -->
+<div class="product-card bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col h-full border border-outline-variant">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A premium refurbished silver MacBook Pro laptop displayed against a minimalist, high-key white background. The lighting is soft and studio-quality, highlighting the sleek metallic texture and clean industrial design of the device. The composition is centered and modern, evoking a sense of high-end technology and sustainable luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0fwTRvfKShRcmchCWhOVvlL126gwKxA_ME2PMjlrx8pXByUjp4wC0XTlthMhwcPFSxXvyZKb8Io1EWKYd5O-aZz4IIVtQtvqWuK2vDBhISb4891tOV5sX26sXsWhNZj9Y2HnAlwSOzjRuWaYw24jecEassVMrEiHn7gN_X7f1MitY3XJ1Sf3G6WlJi7sNg2dPdoctbVVCwCvv2opl0lAFq3SxzM6yLJ3CaLUvvhF6nYsmleGo1FaIRflbGHQwa2CbWEOBRXRHS3XE"/>
+<div class="absolute top-4 left-4">
+<span class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full text-label-sm font-label-sm">Eco-Certified</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">MacBook Pro 14"</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">M2 Pro, 16GB RAM, 512GB SSD</p>
+</div>
+<div class="mt-auto flex justify-between items-end">
+<div>
+<span class="block text-label-sm font-label-sm text-on-surface-variant/60 uppercase">Starting at</span>
+<span class="font-headline-md text-headline-md text-on-surface">$1,499.00</span>
+</div>
+<button class="px-5 py-2.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">View Details</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="product-card bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col h-full border border-outline-variant">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A sleek titanium-finished iPhone 15 Pro smartphone captured in a dramatic, low-angle shot that emphasizes its premium materials. The background is a clean, bright studio setting with soft diffused light. The image captures the fine details of the camera lens and the textured side rails, reflecting a sophisticated and eco-conscious tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjFAitPgRqMjWGXBDxYfTO1iyNIV0En2xbOUBx92SHlcslkYTiIEW1SslxEO75hhW_2OfDdOjYgQN7XE0TKP4uqKC1yuXghR8Tkdzo8t_IsUautldvxPax2i9v0zDWfvlN94XCvVNnXa7Qvl5dKia3pHBNtzdgiwHyEDeX6b33LeFDkw2c_NkRktES-WpRcfDned5eQh-ibRnijP3KTWSs7G-iteAwwdZt6GLqgQ4i14QZ-SVpP7mm8OmG3qYQXgwisIwBNbNFzqd9"/>
+<div class="absolute top-4 left-4">
+<span class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full text-label-sm font-label-sm">Bestseller</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">iPhone 15 Pro</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Natural Titanium, 128GB, Unlocked</p>
+</div>
+<div class="mt-auto flex justify-between items-end">
+<div>
+<span class="block text-label-sm font-label-sm text-on-surface-variant/60 uppercase">Starting at</span>
+<span class="font-headline-md text-headline-md text-on-surface">$899.00</span>
+</div>
+<button class="px-5 py-2.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">View Details</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="product-card bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col h-full border border-outline-variant">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="An iPad Pro with Apple Pencil shown in a creative workspace setting. The device is positioned elegantly on a light wood surface with bright, natural window light. The screen shows a vibrant, artistic digital painting. The overall mood is airy and inspiring, emphasizing the creative potential of refurbished high-end hardware." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtAOQ7DubmDGPD7O8CmITKn6e2n5gse8HXOW2z0tA2TgNn3c8PWjee902eyAKecMxzXirCsQVi58H9YRhb4hIsEcoIawj2crOic66ZCMSl4hqmqIoLWxu1abCIxXHz90rayHqIO2UHk1tBHP3YJK4XIlzOSmoKrPnQDf2xr88dx0yCb6XaSO90yJV4Pfw4bpDU27Dqnspg1TIO7rdJvFJETAzdD92q8jdWXJBKaesFo2Zj037Oe9sH3iFleNV8ypq23sh19rvpIdur"/>
+<div class="absolute top-4 left-4">
+<span class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full text-label-sm font-label-sm">Eco-Grade A+</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">iPad Pro 12.9"</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Wi-Fi, 256GB, Silver (6th Gen)</p>
+</div>
+<div class="mt-auto flex justify-between items-end">
+<div>
+<span class="block text-label-sm font-label-sm text-on-surface-variant/60 uppercase">Starting at</span>
+<span class="font-headline-md text-headline-md text-on-surface">$949.00</span>
+</div>
+<button class="px-5 py-2.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">View Details</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="product-card bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col h-full border border-outline-variant">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A clean, close-up shot of an Apple Watch Ultra with a rugged orange alpine loop strap. The watch is placed on a light gray stone surface, suggesting durability and outdoor readiness. The lighting is crisp and even, highlighting the titanium case and detailed digital crown. The aesthetic is modern, adventurous, and premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl_ceZ1GHCHJ4wl2Em_mzaVTYdSiNjnI4lMN4H1BfY2m7AqBWXMxfG_bN1UFweNxYekCLH1DAgKd7bad1Fb3EFnyClmLVEmNMHXKuLKFFfKvQ7CgXYInGFU3EPeJCW1JhqWciAjPS8I-if9Grm5bq0iuT1Zs0RwWbKDIipFV3CeH6s21l_59jv_L1EZergWIph4hMu-OBOouV90VDHCOHfBkr1CC5ceHXgFpgPEdGVUmMvnGDMfDhb8K5aLLIzCg_8GDJxfX44TZ59"/>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Apple Watch Ultra 2</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Titanium Case, Indigo Alpine Loop</p>
+</div>
+<div class="mt-auto flex justify-between items-end">
+<div>
+<span class="block text-label-sm font-label-sm text-on-surface-variant/60 uppercase">Starting at</span>
+<span class="font-headline-md text-headline-md text-on-surface">$679.00</span>
+</div>
+<button class="px-5 py-2.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">View Details</button>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="product-card bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col h-full border border-outline-variant">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Premium wireless headphones resting on a minimalist white desk. The image has a very high-key, clean aesthetic with plenty of negative space. The focus is sharp on the metallic hinges and plush ear cushions, emphasizing comfort and quality. The overall mood is serene and technologically sophisticated, fitting a luxury electronics marketplace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI1tfy57Y-tdk9xh6D9JXB0cXaTWGnU2xG8K-C4QN-UOrIiNEXvPDPIPiJfAUF1Sq1NrzN-2CpKyVuvN4MgrRp3OWJ1bzphDqQuLJmV3wA7a2QGRUC6YoyYLmOLBU1gBMnkRaGkpnc2jcy08pGh9vKYzcnrWl5ceDdXYSOYTmLql-wGu5b5gHDM1N3VOJ4ptTu8RiN4suFGJxEJ7GwMAbakBvfa7_WCRewLokULJ2hxeouC1OwZKQUx-Y3M3eL_cGWRYJPuMLZXe8r"/>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">AirPods Max</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Space Gray, High-Fidelity Audio</p>
+</div>
+<div class="mt-auto flex justify-between items-end">
+<div>
+<span class="block text-label-sm font-label-sm text-on-surface-variant/60 uppercase">Starting at</span>
+<span class="font-headline-md text-headline-md text-on-surface">$429.00</span>
+</div>
+<button class="px-5 py-2.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">View Details</button>
+</div>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="product-card bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col h-full border border-outline-variant">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A refurbished iMac displayed in a bright, modern home office setting. The computer screen shows a beautiful natural landscape, connecting the technology to environmental themes. The lighting is soft and warm, creating an inviting and professional atmosphere. The desk is uncluttered, reinforcing a minimalist and efficient lifestyle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7YFvx64H-A8No-E64zPmddha3gjE6OjzEVFL4SsZQBCGqvfYeJi3lRwpNy6ojS1Cz7SFe4RzxNOc_9lc_qecss7L12jDmtj8RBwbxuu6gH0C2wQraRDnQkZup2jD6H3QE8GVRu0MlmnrGMMKqsx9HV9axDo25CqwjX-yXs0G5O2PDyl6yhyVwazLfA-XJlUAWsX7WaOkkQRiw1-1CaF-1V5neTXwAeZwECQQ6kvVo5dwdApGw7w9V0mAjyW3p7e-LIeDyvhHLklkv"/>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">iMac 24" (M1)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Blue, 8-Core CPU/GPU, 256GB</p>
+</div>
+<div class="mt-auto flex justify-between items-end">
+<div>
+<span class="block text-label-sm font-label-sm text-on-surface-variant/60 uppercase">Starting at</span>
+<span class="font-headline-md text-headline-md text-on-surface">$899.00</span>
+</div>
+<button class="px-5 py-2.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">View Details</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-16 flex justify-center items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-on-primary font-label-md">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors font-label-md">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors font-label-md">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-highest border-t border-outline-variant dark:border-outline mt-section-padding">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-section-padding max-w-container-max mx-auto">
+<div class="space-y-6">
+<a class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-on-surface" href="#">EcoLoop AI</a>
+<p class="font-body-md text-body-md text-on-surface-variant">Redefining technology ownership through intelligence and circular economy principles.</p>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-wider">Programs</h4>
+<ul class="space-y-2">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Eco-Impact Report</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Refurbishment Process</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Trade-in Program</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-wider">Company</h4>
+<ul class="space-y-2">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-wider">Newsletter</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Stay updated on our latest refurbished drops and eco-tips.</p>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-container border-none rounded-lg focus:ring-1 focus:ring-primary text-label-md px-4 py-2" placeholder="Email" type="email"/>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg material-symbols-outlined">arrow_forward</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-outline-variant/30 text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant/60">© 2024 EcoLoop AI. Circular Economy Powered by Intelligence.</p>
+</div>
+</footer>
+<script>
+        // Simple filter interaction logic
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                // In a real app, this would trigger a refetch of data
+                console.log('Filtering changed');
+            });
+        });
+
+        // Search interaction
+        const searchBtn = document.querySelector('[data-icon="search"]');
+        searchBtn.addEventListener('click', () => {
+            alert('Search functionality activated. Type to explore EcoLoop AI inventory.');
+        });
+    </script>
+</body></html>

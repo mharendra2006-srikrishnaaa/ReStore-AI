@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Create Account — ReStore</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <style>
+    * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-[#F5F5F7] min-h-screen flex flex-col">
+
+  <!-- Minimal top bar -->
+  <header class="w-full py-5 px-6">
+    <div class="max-w-[980px] mx-auto flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2 no-underline">
+        <span class="material-symbols-outlined text-[#1D1D1F] text-2xl" style="font-variation-settings: 'FILL' 1;">recycling</span>
+        <span class="text-[#1D1D1F] font-semibold text-lg tracking-tight">ReStore</span>
+      </a>
+      <a href="/login" class="text-sm text-[#0066CC] hover:underline no-underline font-medium">Sign In</a>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="flex-1 flex items-center justify-center px-5 pb-16">
+    <div class="w-full max-w-[440px]">
+      <!-- Title -->
+      <div class="text-center mb-8">
+        <h1 class="text-[32px] font-semibold text-[#1D1D1F] tracking-tight leading-tight">Create your ReStore account</h1>
+        <p class="text-base text-[#6E6E73] mt-2">Start your sustainability journey today.</p>
+      </div>
+
+      <!-- Card -->
+      <div class="bg-white rounded-[18px] shadow-sm border border-[#D2D2D7]/60 p-8">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="mb-5 p-3 rounded-xl text-sm {% if category == 'error' %}bg-red-50 text-[#FF3B30] border border-red-100{% else %}bg-blue-50 text-[#0066CC] border border-blue-100{% endif %}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/signup" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-[#1D1D1F] mb-1.5" for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="Jane Smith"
+              class="w-full px-4 py-3 rounded-xl border border-[#D2D2D7] bg-[#F5F5F7] text-[#1D1D1F] text-base placeholder:text-[#6E6E73]/60 focus:outline-none focus:ring-2 focus:ring-[#0066CC]/30 focus:border-[#0066CC] transition-all" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-[#1D1D1F] mb-1.5" for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="you@company.com"
+              class="w-full px-4 py-3 rounded-xl border border-[#D2D2D7] bg-[#F5F5F7] text-[#1D1D1F] text-base placeholder:text-[#6E6E73]/60 focus:outline-none focus:ring-2 focus:ring-[#0066CC]/30 focus:border-[#0066CC] transition-all" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-[#1D1D1F] mb-1.5" for="company">Company (optional)</label>
+            <input type="text" id="company" name="company" placeholder="Acme Corp"
+              class="w-full px-4 py-3 rounded-xl border border-[#D2D2D7] bg-[#F5F5F7] text-[#1D1D1F] text-base placeholder:text-[#6E6E73]/60 focus:outline-none focus:ring-2 focus:ring-[#0066CC]/30 focus:border-[#0066CC] transition-all" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-[#1D1D1F] mb-1.5" for="password">Password</label>
+            <input type="password" id="password" name="password" required placeholder="At least 6 characters"
+              class="w-full px-4 py-3 rounded-xl border border-[#D2D2D7] bg-[#F5F5F7] text-[#1D1D1F] text-base placeholder:text-[#6E6E73]/60 focus:outline-none focus:ring-2 focus:ring-[#0066CC]/30 focus:border-[#0066CC] transition-all" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-[#1D1D1F] mb-1.5" for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" required placeholder="••••••••"
+              class="w-full px-4 py-3 rounded-xl border border-[#D2D2D7] bg-[#F5F5F7] text-[#1D1D1F] text-base placeholder:text-[#6E6E73]/60 focus:outline-none focus:ring-2 focus:ring-[#0066CC]/30 focus:border-[#0066CC] transition-all" />
+          </div>
+
+          <button type="submit"
+            class="w-full py-3 mt-2 bg-[#0066CC] text-white text-base font-medium rounded-xl hover:bg-[#0077ED] active:scale-[0.98] transition-all">
+            Create Account
+          </button>
+        </form>
+
+        <div class="mt-6 text-center">
+          <p class="text-sm text-[#6E6E73]">Already have an account? <a href="/login" class="text-[#0066CC] font-medium hover:underline no-underline">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-5 text-center border-t border-[#D2D2D7]/60">
+    <div class="flex justify-center gap-5">
+      <a class="text-xs text-[#6E6E73] hover:text-[#1D1D1F] no-underline" href="#">Privacy</a>
+      <a class="text-xs text-[#6E6E73] hover:text-[#1D1D1F] no-underline" href="#">Terms</a>
+      <a class="text-xs text-[#6E6E73] hover:text-[#1D1D1F] no-underline" href="#">Support</a>
+    </div>
+    <p class="text-xs text-[#6E6E73] mt-2">© 2024 ReStore. All rights reserved.</p>
+  </footer>
+</body>
+</html>

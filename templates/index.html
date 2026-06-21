@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}ReStore | Powering the Circular Economy{% endblock %}
+
+{% block content %}
+<div class="max-w-container-max mx-auto space-y-2xl">
+
+  <!-- Hero Section -->
+  <section class="flex flex-col lg:flex-row items-center gap-2xl">
+    <div class="lg:w-1/2 space-y-lg">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm uppercase tracking-wider">
+        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">eco</span>
+        Amazon Sustainability Initiative
+      </div>
+      <h1 class="font-display-lg text-display-lg text-on-surface">Powering the <span class="text-primary">Circular Economy</span> for Enterprise E-commerce.</h1>
+      <p class="font-body-lg text-body-lg text-secondary max-w-xl">Optimize your reverse logistics and maximize recovery value through AI-driven assessment and intelligent remarketing.</p>
+      <div class="flex flex-wrap gap-md pt-md">
+        <a href="/assess" class="px-xl py-md bg-primary-container text-on-primary-fixed font-headline-sm rounded-xl hover:opacity-90 active:scale-95 transition-all shadow-md no-underline">Run Assessment</a>
+        <a href="/dashboard" class="px-xl py-md border-2 border-secondary text-secondary font-headline-sm rounded-xl hover:bg-secondary hover:text-white active:scale-95 transition-all no-underline">View Dashboard</a>
+      </div>
+    </div>
+    <div class="lg:w-1/2 w-full relative">
+      <div class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border border-outline-variant bg-surface-container flex items-center justify-center">
+        <div class="text-center p-xl">
+          <span class="material-symbols-outlined text-primary text-[80px]" style="font-variation-settings: 'FILL' 1;">recycling</span>
+          <h3 class="font-headline-md text-on-surface mt-4">AI-Driven Circular Economy</h3>
+          <p class="text-secondary mt-2">Resell • Refurbish • Donate • Recycle</p>
+        </div>
+      </div>
+      <!-- Floating Card -->
+      <div class="absolute -bottom-6 -left-6 bg-white p-lg rounded-xl shadow-xl border border-outline-variant hidden md:block">
+        <div class="flex items-center gap-md">
+          <div class="p-sm bg-primary-fixed rounded-lg">
+            <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_graph</span>
+          </div>
+          <div>
+            <p class="text-label-sm text-secondary">Efficiency Gains</p>
+            <p class="font-headline-sm text-on-surface" id="heroEfficiency">+0% YoY</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-lg" id="homeStatsSection">
+    <div class="bg-white border border-outline-variant p-xl rounded-xl text-center shadow-sm hover:-translate-y-1 transition-transform">
+      <div class="mb-sm flex justify-center">
+        <span class="material-symbols-outlined text-primary text-[40px]">inventory_2</span>
+      </div>
+      <h3 class="font-headline-lg text-on-surface" id="statProducts">—</h3>
+      <p class="font-label-md text-secondary">Products Assessed</p>
+    </div>
+    <div class="bg-white border border-outline-variant p-xl rounded-xl text-center shadow-sm hover:-translate-y-1 transition-transform">
+      <div class="mb-sm flex justify-center">
+        <span class="material-symbols-outlined text-primary text-[40px]">cloud_done</span>
+      </div>
+      <h3 class="font-headline-lg text-on-surface" id="statCO2">—</h3>
+      <p class="font-label-md text-secondary">kg CO₂ Saved</p>
+    </div>
+    <div class="bg-white border border-outline-variant p-xl rounded-xl text-center shadow-sm hover:-translate-y-1 transition-transform">
+      <div class="mb-sm flex justify-center">
+        <span class="material-symbols-outlined text-primary text-[40px]">stars</span>
+      </div>
+      <h3 class="font-headline-lg text-on-surface" id="statCredits">—</h3>
+      <p class="font-label-md text-secondary">Green Credits Earned</p>
+    </div>
+  </section>
+
+  <!-- AI Workflow Visualization -->
+  <section class="bg-surface-container p-2xl rounded-2xl border border-outline-variant overflow-hidden relative">
+    <div class="text-center mb-xl">
+      <h2 class="font-headline-lg text-headline-lg text-on-surface mb-sm">AI-Driven Lifecycle Intelligence</h2>
+      <p class="font-body-md text-secondary max-w-2xl mx-auto">Our neural engine analyzes every return to determine the most profitable and sustainable path forward instantly.</p>
+    </div>
+    <div class="relative flex flex-col md:flex-row items-center justify-between gap-xl py-lg">
+      <!-- Step 1 -->
+      <div class="flex flex-col items-center gap-sm z-10">
+        <div class="h-20 w-20 bg-white rounded-full flex items-center justify-center shadow-sm border-2 border-primary-fixed">
+          <span class="material-symbols-outlined text-primary text-[32px]">assignment_return</span>
+        </div>
+        <span class="font-label-md text-on-surface">Returns Entry</span>
+      </div>
+      <div class="hidden md:block flex-1 h-0.5 bg-gradient-to-r from-primary-fixed via-primary-container to-primary-fixed"></div>
+      <!-- Step 2 -->
+      <div class="flex flex-col items-center gap-sm z-10">
+        <div class="h-28 w-28 bg-white rounded-full flex items-center justify-center shadow-lg border-2 border-primary-container animate-pulse">
+          <span class="material-symbols-outlined text-primary text-[48px]">psychology</span>
+        </div>
+        <span class="font-headline-sm text-primary">AI Assessment</span>
+      </div>
+      <div class="hidden md:block flex-1 h-0.5 bg-gradient-to-r from-primary-fixed via-primary-container to-primary-fixed"></div>
+      <!-- Step 3 Options -->
+      <div class="grid grid-cols-2 gap-md z-10">
+        <div class="flex flex-col items-center gap-xs">
+          <div class="h-16 w-16 bg-white rounded-xl flex items-center justify-center shadow-sm border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+            <span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors">sell</span>
+          </div>
+          <span class="font-label-sm text-secondary">Resell</span>
+        </div>
+        <div class="flex flex-col items-center gap-xs">
+          <div class="h-16 w-16 bg-white rounded-xl flex items-center justify-center shadow-sm border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+            <span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors">build_circle</span>
+          </div>
+          <span class="font-label-sm text-secondary">Refurbish</span>
+        </div>
+        <div class="flex flex-col items-center gap-xs">
+          <div class="h-16 w-16 bg-white rounded-xl flex items-center justify-center shadow-sm border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+            <span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors">recycling</span>
+          </div>
+          <span class="font-label-sm text-secondary">Recycle</span>
+        </div>
+        <div class="flex flex-col items-center gap-xs">
+          <div class="h-16 w-16 bg-white rounded-xl flex items-center justify-center shadow-sm border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+            <span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors">volunteer_activism</span>
+          </div>
+          <span class="font-label-sm text-secondary">Donate</span>
+        </div>
+      </div>
+    </div>
+    <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(circle, #8a5100 1px, transparent 1px); background-size: 32px 32px;"></div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-2xl text-center bg-white border border-outline-variant rounded-2xl shadow-sm">
+    <h2 class="font-headline-lg text-on-surface mb-md">Ready to Close the Loop?</h2>
+    <p class="font-body-lg text-secondary mb-xl max-w-xl mx-auto">Assess your first returned product and start earning green credits today.</p>
+    <div class="flex justify-center gap-md">
+      <a href="/assess" class="px-2xl py-md bg-primary-container text-on-primary-fixed font-headline-sm rounded-xl hover:opacity-90 active:scale-95 transition-all shadow-md no-underline">Get Started Now</a>
+    </div>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  fetch('/api/dashboard/stats')
+    .then(r => r.json())
+    .then(data => {
+      document.getElementById('statProducts').textContent = data.total_products.toLocaleString();
+      document.getElementById('statCO2').textContent = data.green_credits.total_co2_saved.toLocaleString();
+      document.getElementById('statCredits').textContent = data.green_credits.total_credits.toLocaleString();
+      if (data.total_products > 0) {
+        document.getElementById('heroEfficiency').textContent = '+' + data.avg_condition_score + '% Avg';
+      }
+    })
+    .catch(() => {});
+</script>
+{% endblock %}

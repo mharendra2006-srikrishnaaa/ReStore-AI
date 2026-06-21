@@ -1,0 +1,292 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — ReStore{% endblock %}
+
+{% block content %}
+<div class="flex flex-col md:flex-row gap-8">
+
+  <!-- Sidebar Navigation -->
+  <aside class="w-full md:w-64 shrink-0">
+    <div class="space-y-1">
+      <a class="flex items-center gap-3 px-4 py-3 rounded-xl sidebar-active font-label-md text-label-md transition-all no-underline" href="/dashboard">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>Overview
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all font-label-md text-label-md no-underline" href="/marketplace">
+        <span class="material-symbols-outlined text-[20px]">storefront</span>Marketplace
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all font-label-md text-label-md no-underline" href="/my-listings">
+        <span class="material-symbols-outlined text-[20px]">sell</span>My Listings
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all font-label-md text-label-md no-underline" href="/messages">
+        <span class="material-symbols-outlined text-[20px]">chat_bubble</span>Messages
+        <span class="hidden ml-auto bg-primary text-on-primary text-[10px] px-1.5 py-0.5 rounded-full" id="sidebarUnread"></span>
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all font-label-md text-label-md no-underline" href="/exchanges">
+        <span class="material-symbols-outlined text-[20px]">swap_horiz</span>Exchanges
+      </a>
+      <div class="py-4"><div class="h-px bg-outline-variant w-full"></div></div>
+      <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all font-label-md text-label-md no-underline" href="/assess">
+        <span class="material-symbols-outlined text-[20px]">analytics</span>Assess Product
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all font-label-md text-label-md no-underline" href="/returns">
+        <span class="material-symbols-outlined text-[20px]">assignment_return</span>Return Analytics
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all font-label-md text-label-md no-underline" href="/support">
+        <span class="material-symbols-outlined text-[20px]">help</span>Support
+      </a>
+    </div>
+
+    <!-- Trade-in Promo Card -->
+    <div class="mt-10 p-6 rounded-2xl bg-primary-container text-on-primary-container relative overflow-hidden group">
+      <div class="relative z-10">
+        <h4 class="font-headline-md text-[18px] font-bold mb-2">List & Earn</h4>
+        <p class="font-label-md text-label-md opacity-90 mb-4">Earn Green Credits for every sustainable action.</p>
+        <a href="/marketplace/create" class="bg-surface-container-lowest text-primary px-4 py-2 rounded-lg font-label-md text-label-md font-semibold no-underline inline-block transition-transform active:scale-95">List Product</a>
+      </div>
+      <span class="material-symbols-outlined absolute -right-4 -bottom-4 text-[100px] opacity-10 rotate-12 group-hover:rotate-0 transition-transform duration-500">eco</span>
+    </div>
+  </aside>
+
+  <!-- Main Dashboard Content -->
+  <main class="flex-grow space-y-8">
+    <header>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Welcome back, {{ current_user.name.split(' ')[0] }}.</h1>
+      <p class="font-body-md text-body-md text-on-surface-variant">Here's your circular economy impact at a glance.</p>
+    </header>
+
+    <!-- Stats Bento Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant card-hover flex flex-col justify-between min-h-[160px]">
+        <div class="flex justify-between items-start">
+          <span class="p-2 bg-tertiary-fixed-dim/20 rounded-lg">
+            <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">eco</span>
+          </span>
+        </div>
+        <div>
+          <div class="text-[32px] font-bold text-on-surface" id="kpiCO2">—</div>
+          <div class="font-label-md text-label-md text-on-surface-variant">CO₂ Saved (kg)</div>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant card-hover flex flex-col justify-between min-h-[160px]">
+        <div class="flex justify-between items-start">
+          <span class="p-2 bg-primary-fixed/20 rounded-lg">
+            <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">sell</span>
+          </span>
+        </div>
+        <div>
+          <div class="text-[32px] font-bold text-on-surface" id="kpiListings">—</div>
+          <div class="font-label-md text-label-md text-on-surface-variant">Active Listings</div>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant card-hover flex flex-col justify-between min-h-[160px]">
+        <div class="flex justify-between items-start">
+          <span class="p-2 bg-secondary-fixed/20 rounded-lg">
+            <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">stars</span>
+          </span>
+        </div>
+        <div>
+          <div class="text-[32px] font-bold text-on-surface" id="kpiCredits">—</div>
+          <div class="font-label-md text-label-md text-on-surface-variant">Green Credits Earned</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <section class="bg-surface-container-lowest rounded-2xl border border-outline-variant overflow-hidden">
+        <div class="p-6 border-b border-outline-variant">
+          <h3 class="font-headline-md text-headline-md text-on-surface">Recommendations</h3>
+        </div>
+        <div class="p-6 h-64 flex items-center justify-center">
+          <canvas id="recChart"></canvas>
+        </div>
+      </section>
+      <section class="bg-surface-container-lowest rounded-2xl border border-outline-variant overflow-hidden">
+        <div class="p-6 border-b border-outline-variant">
+          <h3 class="font-headline-md text-headline-md text-on-surface">By Category</h3>
+        </div>
+        <div class="p-6 h-64 flex items-center justify-center">
+          <canvas id="catChart"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <!-- Sustainability Impact Section -->
+    <section class="bg-surface-container-low rounded-3xl p-8 relative overflow-hidden border border-outline-variant">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center relative z-10">
+        <div>
+          <span class="font-label-sm text-label-sm text-tertiary font-bold uppercase tracking-widest mb-4 block">Sustainability</span>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Your Circular Impact</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-6">Every product assessed and every listing created contributes to reducing global e-waste and carbon emissions.</p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant">
+              <div class="font-label-sm text-on-surface-variant">Resell</div>
+              <div class="text-[20px] font-bold text-tertiary" id="countResell">0</div>
+            </div>
+            <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant">
+              <div class="font-label-sm text-on-surface-variant">Refurbish</div>
+              <div class="text-[20px] font-bold text-primary" id="countRefurbish">0</div>
+            </div>
+            <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant">
+              <div class="font-label-sm text-on-surface-variant">Donate</div>
+              <div class="text-[20px] font-bold text-secondary" id="countDonate">0</div>
+            </div>
+            <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant">
+              <div class="font-label-sm text-on-surface-variant">Recycle</div>
+              <div class="text-[20px] font-bold text-on-surface" id="countRecycle">0</div>
+            </div>
+          </div>
+        </div>
+        <div class="aspect-square bg-surface-container-highest rounded-2xl flex items-center justify-center border border-outline-variant/30 overflow-hidden relative shadow-inner">
+          <div class="absolute inset-0 bg-gradient-to-tr from-tertiary/5 to-primary/5 opacity-50"></div>
+          <div class="relative flex flex-col items-center">
+            <div class="w-40 h-40 rounded-full border-8 border-tertiary/20 flex items-center justify-center relative">
+              <div class="text-center">
+                <div class="text-[36px] font-bold text-on-surface" id="kpiTotal">—</div>
+                <div class="text-label-sm text-on-surface-variant font-semibold">Products</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="absolute top-0 right-0 w-64 h-64 bg-tertiary/5 rounded-full blur-3xl -mr-32 -mt-32"></div>
+      <div class="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -ml-32 -mb-32"></div>
+    </section>
+
+    <!-- Recent Assessments Table -->
+    <section class="bg-surface-container-lowest rounded-2xl border border-outline-variant overflow-hidden">
+      <div class="px-6 py-5 border-b border-outline-variant flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <h3 class="font-headline-md text-headline-md text-on-surface">Recent Assessments</h3>
+        <div class="flex gap-3">
+          <input type="text" id="searchInput" placeholder="Search..."
+            class="bg-surface-container border-none rounded-lg px-4 py-2 font-label-md focus:ring-1 focus:ring-primary outline-none" />
+          <select id="filterCategory"
+            class="bg-surface-container border-none rounded-lg px-4 py-2 font-label-md focus:ring-1 focus:ring-primary outline-none">
+            <option value="">All Categories</option>
+            <option>Electronics</option><option>Clothing</option><option>Furniture</option>
+            <option>Books</option><option>Toys</option><option>Sports</option>
+            <option>Kitchen</option><option>Beauty</option><option>Automotive</option>
+            <option>Garden</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead class="bg-surface-container-low text-on-surface-variant border-b border-outline-variant">
+            <tr>
+              <th class="px-6 py-3 font-label-sm text-label-sm uppercase tracking-wider">Product</th>
+              <th class="px-6 py-3 font-label-sm text-label-sm uppercase tracking-wider">Category</th>
+              <th class="px-6 py-3 font-label-sm text-label-sm uppercase tracking-wider">Grade</th>
+              <th class="px-6 py-3 font-label-sm text-label-sm uppercase tracking-wider">Recommendation</th>
+              <th class="px-6 py-3 font-label-sm text-label-sm uppercase tracking-wider">Credits</th>
+              <th class="px-6 py-3 font-label-sm text-label-sm uppercase tracking-wider"></th>
+            </tr>
+          </thead>
+          <tbody id="productsBody" class="divide-y divide-outline-variant">
+            <tr><td colspan="6" class="px-6 py-10 text-center text-on-surface-variant">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="px-6 py-4 flex justify-center" id="pagination"></div>
+    </section>
+
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  let recChart, catChart, currentPage = 1;
+
+  async function loadStats() {
+    const data = await fetch('/api/dashboard/stats').then(r => r.json());
+    document.getElementById('kpiTotal').textContent = data.total_products.toLocaleString();
+    document.getElementById('kpiCO2').textContent = data.green_credits.total_co2_saved.toLocaleString();
+    document.getElementById('kpiCredits').textContent = (data.user_credits || data.green_credits.total_credits).toLocaleString();
+    document.getElementById('kpiListings').textContent = (data.active_listings || 0).toLocaleString();
+
+    const recs = data.recommendations;
+    document.getElementById('countResell').textContent = recs.resell || 0;
+    document.getElementById('countRefurbish').textContent = recs.refurbish || 0;
+    document.getElementById('countDonate').textContent = recs.donate || 0;
+    document.getElementById('countRecycle').textContent = recs.recycle || 0;
+
+    const recLabels = ['Resell','Refurbish','Donate','Recycle'];
+    const recValues = recLabels.map(l => recs[l.toLowerCase()]||0);
+    if (recChart) recChart.destroy();
+    recChart = new Chart(document.getElementById('recChart'), {
+      type: 'doughnut',
+      data: { labels: recLabels, datasets: [{ data: recValues, backgroundColor: ['#44e183','#0066cc','#5f5e60','#004e9f'], borderWidth: 0 }] },
+      options: { responsive: true, maintainAspectRatio: true, cutout: '65%', plugins: { legend: { position: 'bottom', labels: { font: { size: 11, family: 'Inter' }, padding: 16 } } } }
+    });
+
+    const catLabels = Object.keys(data.categories);
+    const catValues = Object.values(data.categories);
+    if (catChart) catChart.destroy();
+    catChart = new Chart(document.getElementById('catChart'), {
+      type: 'bar',
+      data: { labels: catLabels, datasets: [{ label: 'Products', data: catValues, backgroundColor: '#0066cc', borderRadius: 8 }] },
+      options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } }, x: { grid: { display: false } } } }
+    });
+  }
+
+  async function loadProducts(page=1) {
+    currentPage = page;
+    const search = document.getElementById('searchInput').value;
+    const category = document.getElementById('filterCategory').value;
+    const params = new URLSearchParams({ page, per_page: 8 });
+    if (search) params.set('search', search);
+    if (category) params.set('category', category);
+
+    const data = await fetch('/api/products?' + params).then(r => r.json());
+    const tbody = document.getElementById('productsBody');
+    if (!data.products.length) {
+      tbody.innerHTML = '<tr><td colspan="6" class="px-6 py-10 text-center text-on-surface-variant">No products found. <a href="/assess" class="text-primary font-semibold no-underline">Assess your first product →</a></td></tr>';
+      return;
+    }
+    const gradeColors = { A: 'bg-tertiary-fixed-dim/20 text-tertiary', B: 'bg-primary-fixed/20 text-primary', C: 'bg-secondary-fixed/20 text-secondary', D: 'bg-error-container text-error', F: 'bg-error-container text-error' };
+    tbody.innerHTML = data.products.map(p => {
+      const gc = gradeColors[p.quality_grade] || 'bg-surface-container text-on-surface-variant';
+      return `<tr class="hover:bg-surface-container-low transition-colors">
+        <td class="px-6 py-4">
+          <div class="flex items-center gap-3">
+            ${p.image_path ? `<img src="/static/${p.image_path}" class="w-12 h-12 rounded-xl object-cover" alt="" />` : `<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-outline">inventory_2</span></div>`}
+            <div>
+              <p class="font-label-md text-on-surface font-bold">${p.name}</p>
+              <p class="font-label-sm text-on-surface-variant">${p.brand || ''}</p>
+            </div>
+          </div>
+        </td>
+        <td class="px-6 py-4 font-body-md text-on-surface-variant">${p.category}</td>
+        <td class="px-6 py-4"><span class="px-3 py-1 rounded-full font-label-sm ${gc}">Grade ${p.quality_grade || '?'}</span></td>
+        <td class="px-6 py-4 font-label-md text-on-surface">${p.recommendation || '—'}</td>
+        <td class="px-6 py-4 font-label-md text-tertiary font-bold">+${p.green_credits}</td>
+        <td class="px-6 py-4"><a href="/product/${p.id}" class="text-primary font-label-md hover:underline no-underline">View →</a></td>
+      </tr>`;
+    }).join('');
+
+    // Pagination
+    const pagEl = document.getElementById('pagination');
+    if (data.pages <= 1) { pagEl.innerHTML = ''; return; }
+    let html = '';
+    for (let i = 1; i <= data.pages; i++) {
+      html += `<button onclick="loadProducts(${i})" class="w-10 h-10 flex items-center justify-center rounded-full font-label-md transition-colors ${i===currentPage ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:bg-surface-container'}">${i}</button> `;
+    }
+    pagEl.innerHTML = html;
+  }
+
+  let searchTimer;
+  document.getElementById('searchInput').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => loadProducts(1), 400); });
+  document.getElementById('filterCategory').addEventListener('change', () => loadProducts(1));
+
+  // Load unread for sidebar
+  fetch('/api/messages/unread-count').then(r=>r.json()).then(d=>{
+    if (d.unread > 0) {
+      const badge = document.getElementById('sidebarUnread');
+      if (badge) { badge.textContent = d.unread; badge.classList.remove('hidden'); }
+    }
+  }).catch(()=>{});
+
+  loadStats();
+  loadProducts(1);
+</script>
+{% endblock %}

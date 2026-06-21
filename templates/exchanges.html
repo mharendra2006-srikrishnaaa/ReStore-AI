@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Exchanges — ReStore{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+
+  <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div>
+      <h2 class="font-headline-lg text-headline-lg text-on-surface">Product Exchanges</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage your exchange proposals. Proposals auto-expire after 7 days.</p>
+    </div>
+    <a href="/marketplace?exchangeable=true" class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-lowest border border-outline-variant text-primary font-label-md text-label-md rounded-full hover:bg-surface-container transition-all no-underline">
+      <span class="material-symbols-outlined text-[18px]">swap_horiz</span>Browse Exchangeable
+    </a>
+  </section>
+
+  <!-- Received Proposals -->
+  <section class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden">
+    <div class="px-6 py-5 border-b border-outline-variant">
+      <h3 class="font-headline-md text-headline-md text-on-surface">Received Proposals</h3>
+      <p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Others want to exchange with you</p>
+    </div>
+    <div id="receivedProposals" class="divide-y divide-outline-variant">
+      <div class="p-8 text-center text-on-surface-variant">Loading...</div>
+    </div>
+  </section>
+
+  <!-- Sent Proposals -->
+  <section class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden">
+    <div class="px-6 py-5 border-b border-outline-variant">
+      <h3 class="font-headline-md text-headline-md text-on-surface">Sent Proposals</h3>
+      <p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Your outgoing exchange proposals</p>
+    </div>
+    <div id="sentProposals" class="divide-y divide-outline-variant">
+      <div class="p-8 text-center text-on-surface-variant">Loading...</div>
+    </div>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const STATUS_COLORS = {
+  pending: 'bg-secondary-fixed text-on-secondary-fixed',
+  accepted: 'bg-tertiary-fixed-dim/20 text-tertiary',
+  rejected: 'bg-error-container text-on-error-container',
+  expired: 'bg-surface-container text-on-surface-variant',
+};
+
+async function loadExchanges() {
+  const data = await fetch('/api/exchanges').then(r => r.json());
+
+  const receivedEl = document.getElementById('receivedProposals');
+  if (!data.received.length) {
+    receivedEl.innerHTML = '<div class="p-8 text-center text-on-surface-variant font-body-md">No pending proposals received</div>';
+  } else {
+    receivedEl.innerHTML = data.received.map(p => `
+      <div class="p-6 flex flex-col md:flex-row md:items-center gap-5">
+        <div class="flex-1">
+          <p class="font-label-md text-on-surface"><strong>${p.proposer_name}</strong> wants to exchange:</p>
+          <div class="mt-3 flex items-center gap-3 flex-wrap">
+            <span class="px-3 py-1.5 bg-surface-container rounded-lg font-label-md text-on-surface">${p.offered_listing_title}</span>
+            <span class="material-symbols-outlined text-primary">swap_horiz</span>
+            <span class="px-3 py-1.5 bg-surface-container rounded-lg font-label-md text-on-surface">${p.target_listing_title}</span>
+          </div>
+          ${p.message ? `<p class="font-body-md text-on-surface-variant mt-2 italic">"${p.message}"</p>` : ''}
+          <p class="font-label-sm text-on-surface-variant mt-2">Expires: ${new Date(p.expires_at).toLocaleDateString()}</p>
+        </div>
+        <div class="flex gap-3">
+          <button onclick="acceptExchange(${p.id})" class="px-5 py-2.5 bg-tertiary text-on-tertiary font-label-md text-label-md rounded-full hover:opacity-90 transition-all">Accept (+20)</button>
+          <button onclick="rejectExchange(${p.id})" class="px-5 py-2.5 bg-surface-container text-on-surface-variant font-label-md text-label-md rounded-full hover:bg-surface-container-high transition-all">Reject</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  const sentEl = document.getElementById('sentProposals');
+  if (!data.sent.length) {
+    sentEl.innerHTML = '<div class="p-8 text-center text-on-surface-variant font-body-md">No proposals sent yet</div>';
+  } else {
+    sentEl.innerHTML = data.sent.map(p => {
+      const statusCls = STATUS_COLORS[p.status] || 'bg-surface-container text-on-surface-variant';
+      return `
+        <div class="p-6 flex flex-col md:flex-row md:items-center gap-5">
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-3 py-1 rounded-full text-label-sm font-label-sm font-bold ${statusCls} capitalize">${p.status}</span>
+              ${p.is_expired && p.status === 'pending' ? '<span class="font-label-sm text-error">(Expired)</span>' : ''}
+            </div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class="px-3 py-1.5 bg-surface-container rounded-lg font-label-md text-on-surface">${p.offered_listing_title}</span>
+              <span class="material-symbols-outlined text-primary">swap_horiz</span>
+              <span class="px-3 py-1.5 bg-surface-container rounded-lg font-label-md text-on-surface">${p.target_listing_title}</span>
+            </div>
+            <p class="font-label-sm text-on-surface-variant mt-2">Created: ${new Date(p.created_at).toLocaleDateString()} • Expires: ${new Date(p.expires_at).toLocaleDateString()}</p>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+async function acceptExchange(id) {
+  if (!confirm('Accept this exchange? Both parties will earn 20 Green Credits.')) return;
+  const res = await fetch(`/api/exchanges/${id}/accept`, { method: 'POST', headers: {'Content-Type': 'application/json'} });
+  if (res.ok) { alert('Exchange completed! You earned 20 Green Credits.'); loadExchanges(); }
+  else { const d = await res.json(); alert(d.error || 'Failed'); }
+}
+
+async function rejectExchange(id) {
+  if (!confirm('Reject this exchange proposal?')) return;
+  const res = await fetch(`/api/exchanges/${id}/reject`, { method: 'POST', headers: {'Content-Type': 'application/json'} });
+  if (res.ok) loadExchanges();
+}
+
+loadExchanges();
+</script>
+{% endblock %}

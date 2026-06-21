@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block title %}Documentation — ReStore{% endblock %}
+
+{% block content %}
+<div class="max-w-container-max mx-auto space-y-xl">
+
+  <section>
+    <h2 class="font-headline-lg text-headline-lg text-on-surface">Documentation</h2>
+    <p class="font-body-md text-body-md text-secondary">Technical reference and API documentation for ReStore.</p>
+  </section>
+
+  <!-- API Reference -->
+  <section class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+    <div class="p-lg border-b border-outline-variant">
+      <h3 class="font-headline-sm text-on-surface">REST API Reference</h3>
+      <p class="font-body-sm text-secondary mt-1">All endpoints are prefixed with <code class="bg-surface-container-low px-2 py-0.5 rounded text-primary">/api</code></p>
+    </div>
+    <div class="divide-y divide-outline-variant">
+      <!-- Endpoint 1 -->
+      <div class="p-lg">
+        <div class="flex items-center gap-md mb-sm">
+          <span class="px-2 py-0.5 bg-green-100 text-green-800 font-label-sm rounded">GET</span>
+          <code class="font-label-md text-on-surface">/api/products</code>
+        </div>
+        <p class="font-body-sm text-secondary">List all assessed products with pagination and filtering.</p>
+        <div class="mt-sm font-label-sm text-secondary">Params: <code>page</code>, <code>per_page</code>, <code>category</code>, <code>search</code>, <code>status</code></div>
+      </div>
+      <!-- Endpoint 2 -->
+      <div class="p-lg">
+        <div class="flex items-center gap-md mb-sm">
+          <span class="px-2 py-0.5 bg-green-100 text-green-800 font-label-sm rounded">GET</span>
+          <code class="font-label-md text-on-surface">/api/products/&lt;id&gt;</code>
+        </div>
+        <p class="font-body-sm text-secondary">Get full details of a single assessed product.</p>
+      </div>
+      <!-- Endpoint 3 -->
+      <div class="p-lg">
+        <div class="flex items-center gap-md mb-sm">
+          <span class="px-2 py-0.5 bg-blue-100 text-blue-800 font-label-sm rounded">POST</span>
+          <code class="font-label-md text-on-surface">/api/products</code>
+        </div>
+        <p class="font-body-sm text-secondary">Create a new product and run AI assessment. Accepts multipart/form-data.</p>
+        <div class="mt-sm font-label-sm text-secondary">Fields: <code>name*</code>, <code>category*</code>, <code>original_price*</code>, <code>brand</code>, <code>return_reason</code>, <code>description</code>, <code>image</code> (file)</div>
+      </div>
+      <!-- Endpoint 4 -->
+      <div class="p-lg">
+        <div class="flex items-center gap-md mb-sm">
+          <span class="px-2 py-0.5 bg-red-100 text-red-800 font-label-sm rounded">DELETE</span>
+          <code class="font-label-md text-on-surface">/api/products/&lt;id&gt;</code>
+        </div>
+        <p class="font-body-sm text-secondary">Delete a product and its uploaded image.</p>
+      </div>
+      <!-- Endpoint 5 -->
+      <div class="p-lg">
+        <div class="flex items-center gap-md mb-sm">
+          <span class="px-2 py-0.5 bg-green-100 text-green-800 font-label-sm rounded">GET</span>
+          <code class="font-label-md text-on-surface">/api/dashboard/stats</code>
+        </div>
+        <p class="font-body-sm text-secondary">Dashboard aggregated statistics — totals, averages, category distribution, recommendations breakdown.</p>
+      </div>
+      <!-- Endpoint 6 -->
+      <div class="p-lg">
+        <div class="flex items-center gap-md mb-sm">
+          <span class="px-2 py-0.5 bg-green-100 text-green-800 font-label-sm rounded">GET</span>
+          <code class="font-label-md text-on-surface">/api/credits</code>
+        </div>
+        <p class="font-body-sm text-secondary">Global green credits ledger — total credits, CO₂ saved, water saved, counts per path.</p>
+      </div>
+      <!-- Endpoint 7 -->
+      <div class="p-lg">
+        <div class="flex items-center gap-md mb-sm">
+          <span class="px-2 py-0.5 bg-green-100 text-green-800 font-label-sm rounded">GET</span>
+          <code class="font-label-md text-on-surface">/api/admin/users</code>
+        </div>
+        <p class="font-body-sm text-secondary">List all registered users (admin only).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Engine Docs -->
+  <section class="bg-surface border border-outline-variant rounded-xl p-lg shadow-sm">
+    <h3 class="font-headline-sm text-on-surface mb-lg">AI Engine Architecture</h3>
+    <div class="space-y-lg">
+      <div class="flex gap-lg items-start">
+        <div class="w-10 h-10 bg-primary-fixed rounded-lg flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-primary">image_search</span>
+        </div>
+        <div>
+          <h4 class="font-label-md text-on-surface font-bold">Vision Analysis</h4>
+          <p class="font-body-sm text-secondary">Product images are analysed for physical condition. In production, this integrates with AWS Rekognition or a fine-tuned ResNet model.</p>
+        </div>
+      </div>
+      <div class="flex gap-lg items-start">
+        <div class="w-10 h-10 bg-primary-fixed rounded-lg flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-primary">text_fields</span>
+        </div>
+        <div>
+          <h4 class="font-label-md text-on-surface font-bold">NLP Return Reason Analysis</h4>
+          <p class="font-body-sm text-secondary">Return reasons are parsed for damage keywords (broken, cracked) vs positive keywords (unused, wrong size) to adjust condition scoring.</p>
+        </div>
+      </div>
+      <div class="flex gap-lg items-start">
+        <div class="w-10 h-10 bg-primary-fixed rounded-lg flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-primary">route</span>
+        </div>
+        <div>
+          <h4 class="font-label-md text-on-surface font-bold">Routing Logic</h4>
+          <p class="font-body-sm text-secondary">Condition score maps to action: 75–100 → Resell, 45–74 → Refurbish, 25–44 → Donate, 0–24 → Recycle.</p>
+        </div>
+      </div>
+      <div class="flex gap-lg items-start">
+        <div class="w-10 h-10 bg-primary-fixed rounded-lg flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-primary">eco</span>
+        </div>
+        <div>
+          <h4 class="font-label-md text-on-surface font-bold">Impact Calculation</h4>
+          <p class="font-body-sm text-secondary">Environmental impact (CO₂, water) uses category-specific lifecycle coefficients multiplied by the recovery factor of the chosen path.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Models -->
+  <section class="bg-surface border border-outline-variant rounded-xl p-lg shadow-sm">
+    <h3 class="font-headline-sm text-on-surface mb-lg">Data Models</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+      <div class="bg-surface-container-low rounded-xl p-lg border border-outline-variant">
+        <h4 class="font-label-md text-primary font-bold mb-md">Product</h4>
+        <div class="space-y-xs font-body-sm text-secondary">
+          <p><code>id</code> — Integer PK</p>
+          <p><code>name</code> — Product name</p>
+          <p><code>category</code> — Product category</p>
+          <p><code>brand</code> — Brand name</p>
+          <p><code>original_price</code> — Float</p>
+          <p><code>return_reason</code> — Text</p>
+          <p><code>condition_score</code> — 0–100</p>
+          <p><code>condition_label</code> — Excellent/Good/Fair/Poor/Damaged</p>
+          <p><code>sustainability_score</code> — 0–100</p>
+          <p><code>recommendation</code> — Resell/Refurbish/Donate/Recycle</p>
+          <p><code>co2_saved_kg</code> — Float</p>
+          <p><code>water_saved_liters</code> — Float</p>
+          <p><code>green_credits</code> — Integer</p>
+        </div>
+      </div>
+      <div class="bg-surface-container-low rounded-xl p-lg border border-outline-variant">
+        <h4 class="font-label-md text-primary font-bold mb-md">User</h4>
+        <div class="space-y-xs font-body-sm text-secondary">
+          <p><code>id</code> — Integer PK</p>
+          <p><code>name</code> — Full name</p>
+          <p><code>email</code> — Unique email</p>
+          <p><code>password_hash</code> — Hashed password</p>
+          <p><code>company</code> — Organization</p>
+          <p><code>role</code> — user / admin</p>
+          <p><code>created_at</code> — Timestamp</p>
+        </div>
+        <h4 class="font-label-md text-primary font-bold mt-lg mb-md">GreenCredits</h4>
+        <div class="space-y-xs font-body-sm text-secondary">
+          <p><code>total_credits</code> — Integer</p>
+          <p><code>total_co2_saved</code> — Float</p>
+          <p><code>total_water_saved</code> — Float</p>
+          <p><code>products_resold</code> — Integer</p>
+          <p><code>products_refurbished</code> — Integer</p>
+          <p><code>products_donated</code> — Integer</p>
+          <p><code>products_recycled</code> — Integer</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

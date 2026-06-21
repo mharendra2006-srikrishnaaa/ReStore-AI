@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}My Listings — ReStore{% endblock %}
+
+{% block content %}
+<div class="max-w-container-max mx-auto space-y-xl">
+
+  <section class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+    <div>
+      <h2 class="font-headline-lg text-headline-lg text-on-surface">My Listings</h2>
+      <p class="font-body-md text-body-md text-secondary">Manage your marketplace listings and pending transactions.</p>
+    </div>
+    <a href="/marketplace/create" class="flex items-center gap-2 px-lg py-sm bg-primary-container text-on-primary-container font-label-md rounded-lg hover:opacity-90 transition-all no-underline">
+      <span class="material-symbols-outlined text-label-md">add</span>New Listing
+    </a>
+  </section>
+
+  <!-- Active Listings -->
+  <section class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+    <div class="px-lg py-md border-b border-outline-variant">
+      <h3 class="font-headline-sm text-on-surface">Active Listings</h3>
+    </div>
+    <div id="activeListings" class="divide-y divide-outline-variant">
+      <div class="p-lg text-center text-secondary">Loading...</div>
+    </div>
+  </section>
+
+  <!-- Pending Transactions (sales) -->
+  <section class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+    <div class="px-lg py-md border-b border-outline-variant">
+      <h3 class="font-headline-sm text-on-surface">Pending Handovers</h3>
+      <p class="font-label-sm text-secondary">Confirm when buyer has received the product to earn 15 credits</p>
+    </div>
+    <div id="pendingTransactions" class="divide-y divide-outline-variant">
+      <div class="p-lg text-center text-secondary">Loading...</div>
+    </div>
+  </section>
+
+  <!-- Transaction History -->
+  <section class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+    <div class="px-lg py-md border-b border-outline-variant">
+      <h3 class="font-headline-sm text-on-surface">Transaction History</h3>
+    </div>
+    <div id="transactionHistory" class="divide-y divide-outline-variant">
+      <div class="p-lg text-center text-secondary">Loading...</div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const GRADE_COLORS = { A: 'bg-green-100 text-green-800', B: 'bg-blue-100 text-blue-800', C: 'bg-yellow-100 text-yellow-800', D: 'bg-orange-100 text-orange-800', F: 'bg-red-100 text-red-800' };
+
+async function loadData() {
+  // Active listings
+  const listingsData = await fetch('/api/my-listings?status=active').then(r => r.json());
+  const activeEl = document.getElementById('activeListings');
+  if (!listingsData.listings.length) {
+    activeEl.innerHTML = '<div class="p-lg text-center text-secondary">No active listings. <a href="/marketplace/create" class="text-primary font-bold">Create one →</a></div>';
+  } else {
+    activeEl.innerHTML = listingsData.listings.map(l => {
+      const gradeCls = GRADE_COLORS[l.quality_grade] || 'bg-gray-100 text-gray-800';
+      return `<div class="p-lg flex items-center gap-md">
+        <div class="w-14 h-14 rounded-lg bg-surface-container-low overflow-hidden shrink-0">
+          ${l.image_path ? `<img src="/static/${l.image_path}" class="w-full h-full object-cover" alt="" />` : '<div class="w-full h-full flex items-center justify-center"><span class="material-symbols-outlined text-secondary">inventory_2</span></div>'}
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-label-md text-on-surface font-bold truncate">${l.title}</p>
+          <p class="font-label-sm text-secondary">${l.category} • ${formatPrice(l.price)} • ${l.views} views</p>
+        </div>
+        <span class="px-2 py-0.5 rounded-full text-label-sm font-bold ${gradeCls}">Grade ${l.quality_grade}</span>
+        <a href="/marketplace/${l.id}" class="text-primary font-label-md hover:underline no-underline">View</a>
+      </div>`;
+    }).join('');
+  }
+
+  // Pending transactions (I'm the seller)
+  const txData = await fetch('/api/transactions?role=seller').then(r => r.json());
+  const pendingEl = document.getElementById('pendingTransactions');
+  const pending = txData.transactions.filter(t => t.status === 'pending');
+  if (!pending.length) {
+    pendingEl.innerHTML = '<div class="p-lg text-center text-secondary">No pending handovers</div>';
+  } else {
+    pendingEl.innerHTML = pending.map(t => `
+      <div class="p-lg flex flex-col md:flex-row md:items-center gap-md">
+        <div class="flex-1">
+          <p class="font-label-md text-on-surface"><strong>${t.buyer_name}</strong> purchased <strong>${t.listing_title}</strong></p>
+          <p class="font-label-sm text-secondary">${formatPrice(t.amount)} • ${new Date(t.created_at).toLocaleDateString()}</p>
+        </div>
+        <button onclick="confirmHandover(${t.id})" class="px-lg py-sm bg-green-100 text-green-800 font-label-md rounded-lg hover:bg-green-200 transition-all">
+          Confirm Handover (+15 Credits)
+        </button>
+      </div>
+    `).join('');
+  }
+
+  // All transactions
+  const historyEl = document.getElementById('transactionHistory');
+  const completed = txData.transactions.filter(t => t.status === 'completed');
+  if (!completed.length) {
+    historyEl.innerHTML = '<div class="p-lg text-center text-secondary">No completed transactions yet</div>';
+  } else {
+    historyEl.innerHTML = completed.map(t => `
+      <div class="p-lg flex items-center gap-md">
+        <span class="material-symbols-outlined text-green-600">check_circle</span>
+        <div class="flex-1">
+          <p class="font-label-md text-on-surface">${t.listing_title}</p>
+          <p class="font-label-sm text-secondary">Sold to ${t.buyer_name} • ${formatPrice(t.amount)}</p>
+        </div>
+        <span class="font-label-md text-primary font-bold">+${t.seller_credits_awarded} credits</span>
+        <span class="font-label-sm text-secondary">${new Date(t.confirmed_at || t.created_at).toLocaleDateString()}</span>
+      </div>
+    `).join('');
+  }
+}
+
+async function confirmHandover(txId) {
+  if (!confirm('Confirm the buyer has received the product? You will earn 15 Green Credits.')) return;
+  const res = await fetch(`/api/transactions/${txId}/confirm`, { method: 'POST', headers: {'Content-Type': 'application/json'} });
+  if (res.ok) {
+    alert('Handover confirmed! You earned 15 Green Credits.');
+    loadData();
+  } else {
+    const data = await res.json();
+    alert(data.error || 'Failed to confirm');
+  }
+}
+
+loadData();
+</script>
+{% endblock %}

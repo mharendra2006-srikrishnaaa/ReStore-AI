@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}Product Report — ReStore{% endblock %}
+
+{% block content %}
+<div class="max-w-container-max mx-auto" id="productDetailContent">
+  <div class="text-center py-2xl text-secondary">Loading product data...</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const productId = {{ product_id }};
+  const REC_COLORS = { Resell: 'border-green-500', Refurbish: 'border-blue-500', Repair: 'border-blue-500', Donate: 'border-orange-500', Recycle: 'border-teal-500' };
+  const GRADE_COLORS = { Excellent: 'bg-green-100 text-green-800', Good: 'bg-blue-100 text-blue-800', Fair: 'bg-yellow-100 text-yellow-800', Poor: 'bg-orange-100 text-orange-800', Damaged: 'bg-red-100 text-red-800', Minor: 'bg-green-100 text-green-800', Negligible: 'bg-green-100 text-green-800', Moderate: 'bg-yellow-100 text-yellow-800', Major: 'bg-orange-100 text-orange-800', Severe: 'bg-red-100 text-red-800', Critical: 'bg-red-100 text-red-800' };
+
+  fetch(`/api/products/${productId}`)
+    .then(r => { if (!r.ok) throw new Error('Not found'); return r.json(); })
+    .then(p => renderDetail(p))
+    .catch(() => {
+      document.getElementById('productDetailContent').innerHTML =
+        '<div class="text-center py-2xl text-secondary">Product not found. <a href="/dashboard" class="text-primary font-bold">← Back to Dashboard</a></div>';
+    });
+
+  function renderDetail(p) {
+    const recWord = (p.recommendation || 'N/A').split(' ')[0];
+    const recBorder = REC_COLORS[recWord] || 'border-primary';
+    const gradeCls = GRADE_COLORS[p.condition_label] || 'bg-surface-variant text-secondary';
+    const date = p.created_at ? new Date(p.created_at).toLocaleString() : '—';
+
+    document.getElementById('productDetailContent').innerHTML = `
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-secondary mb-lg">
+        <a href="/dashboard" class="font-label-sm text-label-sm hover:text-primary no-underline">Dashboard</a>
+        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+        <span class="font-label-sm text-label-sm text-primary">Assessment Result</span>
+      </nav>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between mb-xl gap-md">
+        <div>
+          <h1 class="font-headline-lg text-headline-lg text-on-surface">${p.name}</h1>
+          <p class="text-secondary font-body-md">${p.brand || ''} • ${p.category} • ₹${p.original_price?.toLocaleString()}</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="/assess" class="px-6 py-2.5 bg-primary-container text-on-primary-container rounded-lg font-bold hover:opacity-90 transition-opacity no-underline flex items-center gap-2">
+            <span class="material-symbols-outlined">add</span>Assess Another
+          </a>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Primary Decision Card -->
+        <div class="col-span-12 lg:col-span-8 bento-card p-8 flex items-center justify-between relative overflow-hidden border-l-4 ${recBorder}">
+          <div class="z-10">
+            <span class="inline-flex items-center px-3 py-1 bg-primary/10 text-primary rounded-full font-label-sm text-label-sm mb-4">AI RECOMMENDED ACTION</span>
+            <h2 class="font-display-lg text-display-lg text-primary mb-2">${(p.recommendation || 'N/A').toUpperCase()}</h2>
+            <p class="text-on-surface-variant font-body-lg max-w-md">${p.ai_notes || ''}</p>
+          </div>
+          <div class="z-10 hidden md:flex flex-col items-end gap-2 text-right">
+            <div class="text-headline-lg font-bold text-primary">${Math.round(p.confidence)}%</div>
+            <div class="text-secondary font-label-md">Confidence Score</div>
+          </div>
+        </div>
+
+        <!-- Green Credits -->
+        <div class="col-span-12 md:col-span-6 lg:col-span-4 bento-card p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center">
+              <span class="material-symbols-outlined text-green-700">eco</span>
+            </div>
+          </div>
+          <div>
+            <div class="font-display-lg text-display-lg text-on-surface">+${p.green_credits}</div>
+            <div class="text-secondary font-headline-sm">Green Credits Earned</div>
+          </div>
+          <div class="mt-4 h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+            <div class="h-full bg-green-500" style="width: ${Math.min(100, p.green_credits * 2)}%"></div>
+          </div>
+        </div>
+
+        <!-- CO₂ Prevented -->
+        <div class="col-span-12 md:col-span-6 lg:col-span-4 bento-card p-6 flex flex-col justify-between bg-[#101c2b] text-white border-none">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary-fixed-dim">cloud_done</span>
+            </div>
+          </div>
+          <div>
+            <div class="font-display-lg text-display-lg text-white">${p.co2_saved_kg} kg</div>
+            <div class="text-secondary-fixed-dim font-headline-sm">CO₂ Prevented</div>
+          </div>
+          <p class="text-white/60 font-body-sm mt-4 italic">Equivalent to ${(p.co2_saved_kg * 4).toFixed(0)} miles of passenger vehicle travel.</p>
+        </div>
+
+        <!-- Water Saved -->
+        <div class="col-span-12 md:col-span-6 lg:col-span-4 bento-card p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center">
+              <span class="material-symbols-outlined text-blue-700">water_drop</span>
+            </div>
+          </div>
+          <div>
+            <div class="font-display-lg text-display-lg text-on-surface">${p.water_saved_liters} L</div>
+            <div class="text-secondary font-headline-sm">Water Saved</div>
+          </div>
+        </div>
+
+        <!-- Condition Score -->
+        <div class="col-span-12 md:col-span-6 lg:col-span-4 bento-card p-6">
+          <h4 class="font-headline-sm text-headline-sm text-on-surface mb-4">Condition Assessment</h4>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-secondary font-label-md">Condition Score</span>
+              <span class="text-on-surface font-bold font-label-md">${Math.round(p.condition_score)}/100</span>
+            </div>
+            <div class="h-2 w-full bg-outline-variant rounded-full overflow-hidden">
+              <div class="h-full bg-primary rounded-full transition-all" style="width:${p.condition_score}%"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-secondary font-label-md">Condition Grade</span>
+              <span class="font-bold px-3 py-1 rounded-lg text-label-md ${gradeCls}">${p.condition_label}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-secondary font-label-md">Sustainability</span>
+              <span class="text-on-surface font-bold font-label-md">${Math.round(p.sustainability_score)}/100</span>
+            </div>
+            <div class="h-2 w-full bg-outline-variant rounded-full overflow-hidden">
+              <div class="h-full bg-tertiary rounded-full transition-all" style="width:${p.sustainability_score}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="col-span-12 lg:col-span-8 bento-card p-6 flex flex-col md:flex-row gap-lg">
+          ${p.image_path ? `<div class="md:w-1/3"><img src="/static/${p.image_path}" class="w-full h-48 object-contain rounded-xl bg-surface-container" alt="${p.name}" /></div>` : ''}
+          <div class="${p.image_path ? 'md:w-2/3' : 'w-full'}">
+            <h4 class="font-headline-sm text-headline-sm text-on-surface mb-md">Product Information</h4>
+            <div class="space-y-3">
+              ${p.return_reason ? `<div><span class="font-label-sm text-secondary">Return Reason:</span> <span class="font-body-sm text-on-surface">${p.return_reason}</span></div>` : ''}
+              ${p.description ? `<div><span class="font-label-sm text-secondary">Notes:</span> <span class="font-body-sm text-on-surface">${p.description}</span></div>` : ''}
+              <div><span class="font-label-sm text-secondary">Assessed:</span> <span class="font-body-sm text-on-surface">${date}</span></div>
+              <div><span class="font-label-sm text-secondary">Status:</span> <span class="font-body-sm text-on-surface capitalize">${p.status}</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audit Log -->
+        <div class="col-span-12 md:col-span-4 bento-card p-6 bg-surface-container flex flex-col justify-center items-center text-center">
+          <span class="material-symbols-outlined text-secondary text-4xl mb-3">history</span>
+          <h4 class="font-label-md text-label-md text-on-surface font-bold">Audit Log</h4>
+          <p class="text-secondary font-body-sm">Assessed on ${date}</p>
+          <a href="/dashboard" class="mt-4 text-primary font-bold font-label-sm no-underline hover:underline">← Back to Dashboard</a>
+        </div>
+      </div>
+    `;
+  }
+</script>
+{% endblock %}

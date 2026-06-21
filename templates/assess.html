@@ -1,0 +1,328 @@
+{% extends "base.html" %}
+{% block title %}Product Assessment | ReStore{% endblock %}
+
+{% block content %}
+<div class="max-w-container-max mx-auto">
+  <header class="mb-8">
+    <h2 class="font-headline-lg text-headline-lg text-on-surface">Product Assessment</h2>
+    <p class="text-on-surface-variant font-body-md mt-1">Analyze product condition and sustainability impact using AI-powered assessment.</p>
+  </header>
+
+  <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+    <!-- Left Column: Assessment Input -->
+    <div class="xl:col-span-8 space-y-6">
+      <!-- Drag & Drop Zone -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-10 flex flex-col items-center justify-center min-h-[280px] group cursor-pointer hover:border-primary transition-colors relative overflow-hidden" id="uploadSection">
+        <div class="text-center z-10" id="drop-zone-content">
+          <div class="w-16 h-16 bg-primary-fixed/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-primary text-3xl">cloud_upload</span>
+          </div>
+          <h3 class="font-headline-md text-headline-md text-on-surface">Upload Product Images</h3>
+          <p class="text-on-surface-variant mt-2 font-body-md">Drag and drop photos or <span class="text-primary font-bold">browse files</span></p>
+          <p class="text-outline text-xs mt-4">Supported: JPG, PNG, WEBP (Max 16MB)</p>
+        </div>
+        <input type="file" id="imageInput" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer z-20" />
+        <img id="imagePreview" class="hidden absolute inset-0 w-full h-full object-contain p-4" alt="Preview" />
+      </section>
+
+      <!-- Form Section -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6">
+        <h4 class="font-headline-md text-headline-md text-on-surface mb-6">Product Details</h4>
+        <form class="grid grid-cols-1 md:grid-cols-2 gap-5" id="assessForm">
+          <div class="space-y-1.5">
+            <label class="font-label-md text-label-md text-on-surface-variant">Product Name <span class="text-error">*</span></label>
+            <input type="text" id="name" name="name" required class="w-full h-12 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface-container-low px-4 font-body-md" placeholder="e.g. Sony WH-1000XM5" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="font-label-md text-label-md text-on-surface-variant">Category <span class="text-error">*</span></label>
+            <select id="category" name="category" required class="w-full h-12 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface-container-low px-4 font-body-md">
+              <option value="">Select category</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Furniture">Furniture</option>
+              <option value="Books">Books</option>
+              <option value="Toys">Toys</option>
+              <option value="Sports">Sports</option>
+              <option value="Kitchen">Kitchen</option>
+              <option value="Beauty">Beauty</option>
+              <option value="Automotive">Automotive</option>
+              <option value="Garden">Garden</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label class="font-label-md text-label-md text-on-surface-variant">Brand</label>
+            <input type="text" id="brand" name="brand" class="w-full h-12 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface-container-low px-4 font-body-md" placeholder="e.g. Sony" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="font-label-md text-label-md text-on-surface-variant" id="priceLabel">Original Price <span class="text-error">*</span></label>
+            <input type="number" id="original_price" name="original_price" required min="0" step="0.01" class="w-full h-12 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface-container-low px-4 font-body-md" placeholder="0.00" />
+          </div>
+          <div class="space-y-1.5 md:col-span-2">
+            <label class="font-label-md text-label-md text-on-surface-variant">Return Reason</label>
+            <input type="text" id="return_reason" name="return_reason" class="w-full h-12 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface-container-low px-4 font-body-md" placeholder="e.g. Changed mind, Not working..." />
+            <p class="font-label-sm text-on-surface-variant mt-1">This directly influences AI condition assessment.</p>
+          </div>
+          <div class="space-y-1.5 md:col-span-2">
+            <label class="font-label-md text-label-md text-on-surface-variant">Additional Notes</label>
+            <textarea id="description" name="description" rows="3" class="w-full rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface-container-low px-4 py-3 font-body-md" placeholder="Visible damage, accessories included..."></textarea>
+          </div>
+        </form>
+        <div class="mt-6 flex justify-end">
+          <button class="bg-primary text-on-primary px-8 py-3.5 rounded-xl font-label-md font-bold flex items-center gap-2 hover:opacity-90 transition-all active:scale-95" id="submitBtn" onclick="submitAssessment()">
+            <span class="material-symbols-outlined">auto_awesome</span>
+            <span id="submitLabel">Start AI Analysis</span>
+            <span id="submitSpinner" class="hidden w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: AI Analysis Panel -->
+    <div class="xl:col-span-4 space-y-6">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 sticky top-24">
+        <div class="flex items-center justify-between mb-6">
+          <h4 class="font-headline-md text-headline-md text-on-surface">AI Panel</h4>
+          <span class="bg-surface-container text-on-surface-variant text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider" id="status-badge">Idle</span>
+        </div>
+
+        <!-- Placeholder State -->
+        <div class="py-12 text-center space-y-4" id="ai-placeholder">
+          <span class="material-symbols-outlined text-outline text-5xl">manage_search</span>
+          <p class="text-on-surface-variant font-body-md">Upload product images and fill in details to begin AI assessment.</p>
+        </div>
+
+        <!-- Analyzing State -->
+        <div class="hidden space-y-8 py-6" id="ai-analyzing">
+          <div class="flex flex-col items-center justify-center text-center">
+            <div class="relative w-20 h-20 mb-4">
+              <div class="absolute inset-0 border-4 border-primary-fixed rounded-full"></div>
+              <div class="absolute inset-0 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-2xl">neurology</span>
+              </div>
+            </div>
+            <p class="font-headline-md text-headline-md text-on-surface">Analyzing...</p>
+            <p class="text-on-surface-variant text-sm mt-1">Running AI condition assessment</p>
+          </div>
+        </div>
+
+        <!-- Results State -->
+        <div class="hidden space-y-5" id="ai-results">
+          <!-- Confidence Score -->
+          <div class="bg-surface-container-low p-5 rounded-2xl text-center">
+            <p class="text-on-surface-variant font-label-md text-label-md mb-1">Confidence Score</p>
+            <div class="text-[40px] font-bold text-primary leading-tight" id="resultConfidence">—<span class="text-lg">%</span></div>
+            <div class="mt-3 flex items-center justify-center">
+              <span class="font-bold px-4 py-1.5 rounded-lg text-sm" id="resultGradeBadge">—</span>
+            </div>
+          </div>
+
+          <!-- Recommendation -->
+          <div class="bg-surface-container-low p-5 rounded-2xl text-center">
+            <p class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider mb-1">AI Recommended Action</p>
+            <div class="font-headline-lg text-headline-lg font-bold text-primary" id="resultRecommendation">—</div>
+          </div>
+
+          <!-- Analysis Breakdown -->
+          <div class="space-y-3">
+            <h5 class="font-label-md text-label-md text-on-surface-variant border-b border-outline-variant pb-2">Analysis Breakdown</h5>
+            <div class="flex justify-between items-center">
+              <span class="font-body-md text-on-surface">Condition Score</span>
+              <div class="flex items-center gap-2">
+                <div class="w-20 h-2 bg-surface-container rounded-full"><div class="h-full bg-primary rounded-full" id="barCondition" style="width:0%"></div></div>
+                <span class="font-label-md text-on-surface w-10 text-right" id="valCondition">—</span>
+              </div>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-body-md text-on-surface">Sustainability</span>
+              <div class="flex items-center gap-2">
+                <div class="w-20 h-2 bg-surface-container rounded-full"><div class="h-full bg-tertiary rounded-full" id="barSustain" style="width:0%"></div></div>
+                <span class="font-label-md text-on-surface w-10 text-right" id="valSustain">—</span>
+              </div>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-body-md text-on-surface">CO₂ Saved</span>
+              <span class="font-label-md text-on-surface" id="valCO2">—</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-body-md text-on-surface">Water Saved</span>
+              <span class="font-label-md text-on-surface" id="valWater">—</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-body-md text-on-surface">Green Credits</span>
+              <span class="font-label-md text-tertiary font-bold" id="valCredits">—</span>
+            </div>
+          </div>
+
+          <!-- AI Notes -->
+          <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+            <p class="font-label-sm text-label-sm text-primary mb-1">AI Analysis Notes</p>
+            <p class="font-body-md text-on-surface-variant" id="resultNotes">—</p>
+          </div>
+
+          <!-- Actions -->
+          <div class="pt-4 space-y-3">
+            <a id="viewReportLink" href="#" class="block w-full bg-primary text-on-primary font-label-md py-3.5 rounded-xl hover:opacity-90 transition-opacity text-center no-underline">View Full Report</a>
+            <button class="w-full border border-outline-variant text-on-surface-variant font-label-md py-3.5 rounded-xl hover:bg-surface-container transition-colors" onclick="resetForm()">Assess Another Product</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const imageInput = document.getElementById('imageInput');
+  const imagePreview = document.getElementById('imagePreview');
+  const dropContent = document.getElementById('drop-zone-content');
+  const uploadSection = document.getElementById('uploadSection');
+
+  imageInput.addEventListener('change', () => {
+    if (imageInput.files.length) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        imagePreview.src = e.target.result;
+        imagePreview.classList.remove('hidden');
+        dropContent.classList.add('hidden');
+      };
+      reader.readAsDataURL(imageInput.files[0]);
+    }
+  });
+
+  // Drag & drop
+  uploadSection.addEventListener('dragover', e => { e.preventDefault(); uploadSection.classList.add('border-primary'); });
+  uploadSection.addEventListener('dragleave', () => uploadSection.classList.remove('border-primary'));
+  uploadSection.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadSection.classList.remove('border-primary');
+    if (e.dataTransfer.files.length) {
+      imageInput.files = e.dataTransfer.files;
+      imageInput.dispatchEvent(new Event('change'));
+    }
+  });
+
+  const GRADE_COLORS = {
+    'Excellent': 'bg-green-100 text-green-800',
+    'Good': 'bg-blue-100 text-blue-800',
+    'Fair': 'bg-yellow-100 text-yellow-800',
+    'Poor': 'bg-orange-100 text-orange-800',
+    'Damaged': 'bg-red-100 text-red-800',
+    'Minor': 'bg-green-100 text-green-800',
+    'Negligible': 'bg-green-100 text-green-800',
+    'Moderate': 'bg-yellow-100 text-yellow-800',
+    'Major': 'bg-orange-100 text-orange-800',
+    'Severe': 'bg-red-100 text-red-800',
+    'Critical': 'bg-red-100 text-red-800',
+    'No Analysis': 'bg-gray-100 text-gray-600'
+  };
+
+  async function submitAssessment() {
+    const name = document.getElementById('name').value.trim();
+    const category = document.getElementById('category').value;
+    const price = document.getElementById('original_price').value;
+
+    if (!name || !category || !price) {
+      alert('Please fill in Product Name, Category, and Original Price.');
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    const label = document.getElementById('submitLabel');
+    const spinner = document.getElementById('submitSpinner');
+    const badge = document.getElementById('status-badge');
+
+    label.classList.add('hidden');
+    spinner.classList.remove('hidden');
+    btn.disabled = true;
+
+    // Show analyzing state
+    document.getElementById('ai-placeholder').classList.add('hidden');
+    document.getElementById('ai-results').classList.add('hidden');
+    document.getElementById('ai-analyzing').classList.remove('hidden');
+    badge.textContent = 'Analyzing...';
+    badge.className = 'bg-primary-fixed text-primary text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-wider';
+
+    const formData = new FormData();
+    formData.append('name', name);
+    formData.append('category', category);
+    formData.append('brand', document.getElementById('brand').value);
+    formData.append('original_price', price);
+    formData.append('return_reason', document.getElementById('return_reason').value);
+    formData.append('description', document.getElementById('description').value);
+    if (imageInput.files.length) {
+      formData.append('image', imageInput.files[0]);
+    }
+
+    try {
+      const res = await fetch('/api/products', { method: 'POST', body: formData });
+      const data = await res.json();
+
+      if (!res.ok) { alert(data.error || 'Error'); return; }
+
+      // Slight delay to feel like analysis
+      setTimeout(() => renderResults(data), 800);
+    } catch (err) {
+      alert('Network error. Please try again.');
+      document.getElementById('ai-analyzing').classList.add('hidden');
+      document.getElementById('ai-placeholder').classList.remove('hidden');
+    } finally {
+      label.classList.remove('hidden');
+      spinner.classList.add('hidden');
+      btn.disabled = false;
+    }
+  }
+
+  function renderResults(data) {
+    const badge = document.getElementById('status-badge');
+    document.getElementById('ai-analyzing').classList.add('hidden');
+    document.getElementById('ai-results').classList.remove('hidden');
+    badge.textContent = 'Complete';
+    badge.className = 'bg-green-100 text-green-800 text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-wider';
+
+    document.getElementById('resultConfidence').innerHTML = Math.round(data.confidence || 0) + '<span class="text-headline-md">%</span>';
+
+    const gradeBadge = document.getElementById('resultGradeBadge');
+    const condLabel = data.condition_label || 'Unknown';
+    gradeBadge.textContent = condLabel;
+    gradeBadge.className = 'font-bold px-4 py-2 rounded-lg text-headline-sm ' + (GRADE_COLORS[condLabel] || 'bg-surface-variant text-secondary');
+
+    document.getElementById('resultRecommendation').textContent = (data.recommendation || 'N/A').toUpperCase();
+    document.getElementById('barCondition').style.width = (data.condition_score || 0) + '%';
+    document.getElementById('valCondition').textContent = Math.round(data.condition_score || 0) + '%';
+    document.getElementById('barSustain').style.width = (data.sustainability_score || 0) + '%';
+    document.getElementById('valSustain').textContent = Math.round(data.sustainability_score || 0) + '%';
+    document.getElementById('valCO2').textContent = (data.co2_saved_kg || 0) + ' kg';
+    document.getElementById('valWater').textContent = (data.water_saved_liters || 0) + ' L';
+    document.getElementById('valCredits').textContent = '+' + (data.green_credits || 0);
+    document.getElementById('resultNotes').textContent = data.ai_notes || 'No analysis available.';
+    document.getElementById('viewReportLink').href = '/product/' + data.id;
+
+    // Refresh nav credits
+    fetch('/api/credits').then(r=>r.json()).then(d=>{
+      document.getElementById('navCredits').textContent = 'Green Credits: ' + (d.total_credits || 0).toLocaleString();
+    }).catch(()=>{});
+  }
+
+  function resetForm() {
+    document.getElementById('assessForm').reset();
+    imagePreview.classList.add('hidden');
+    imagePreview.src = '';
+    dropContent.classList.remove('hidden');
+    document.getElementById('ai-results').classList.add('hidden');
+    document.getElementById('ai-placeholder').classList.remove('hidden');
+    const badge = document.getElementById('status-badge');
+    badge.textContent = 'Idle';
+    badge.className = 'bg-surface-container text-on-surface-variant text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider';
+  }
+
+  // Update price label with current currency symbol
+  (function updatePriceLabel() {
+    const info = getCurrencyInfo();
+    const code = getCurrentCurrency();
+    document.getElementById('priceLabel').innerHTML = `Original Price (${info.symbol} ${code}) <span class="text-error">*</span>`;
+  })();
+</script>
+{% endblock %}

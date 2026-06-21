@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Support — ReStore{% endblock %}
+
+{% block content %}
+<div class="max-w-container-max mx-auto space-y-xl">
+
+  <section>
+    <h2 class="font-headline-lg text-headline-lg text-on-surface">Support Center</h2>
+    <p class="font-body-md text-body-md text-secondary">Get help with ReStore. Browse FAQs or contact our team.</p>
+  </section>
+
+  <!-- Quick Help -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+    <div class="bg-surface border border-outline-variant rounded-xl p-lg shadow-sm text-center hover:shadow-md transition-shadow">
+      <span class="material-symbols-outlined text-primary text-4xl mb-md">school</span>
+      <h4 class="font-headline-sm text-on-surface mb-sm">Getting Started</h4>
+      <p class="font-body-sm text-secondary">Learn how to assess your first product and navigate the platform.</p>
+    </div>
+    <div class="bg-surface border border-outline-variant rounded-xl p-lg shadow-sm text-center hover:shadow-md transition-shadow">
+      <span class="material-symbols-outlined text-primary text-4xl mb-md">psychology</span>
+      <h4 class="font-headline-sm text-on-surface mb-sm">AI Engine</h4>
+      <p class="font-body-sm text-secondary">Understand how our AI assesses products and generates recommendations.</p>
+    </div>
+    <div class="bg-surface border border-outline-variant rounded-xl p-lg shadow-sm text-center hover:shadow-md transition-shadow">
+      <span class="material-symbols-outlined text-primary text-4xl mb-md">account_circle</span>
+      <h4 class="font-headline-sm text-on-surface mb-sm">Account & Billing</h4>
+      <p class="font-body-sm text-secondary">Manage your account settings, team members, and subscription.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-surface border border-outline-variant rounded-xl p-lg shadow-sm">
+    <h3 class="font-headline-sm text-on-surface mb-lg">Frequently Asked Questions</h3>
+    <div class="space-y-md">
+      <details class="border border-outline-variant rounded-xl p-md group">
+        <summary class="font-label-md text-on-surface cursor-pointer flex items-center justify-between">
+          How does the AI assess product condition?
+          <span class="material-symbols-outlined text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+        </summary>
+        <p class="font-body-sm text-secondary mt-md">Our AI engine analyses product images (when provided) and metadata including return reason, product category, and original price. It produces a condition score (0–100), a sustainability score, and routes the product to the optimal path: Resell, Refurbish, Donate, or Recycle.</p>
+      </details>
+      <details class="border border-outline-variant rounded-xl p-md group">
+        <summary class="font-label-md text-on-surface cursor-pointer flex items-center justify-between">
+          What are Green Credits?
+          <span class="material-symbols-outlined text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+        </summary>
+        <p class="font-body-sm text-secondary mt-md">Green Credits are reward points earned for every sustainable decision. Reselling earns 50 credits, refurbishing 35, donating 25, and recycling 15. Credits represent your cumulative positive environmental impact.</p>
+      </details>
+      <details class="border border-outline-variant rounded-xl p-md group">
+        <summary class="font-label-md text-on-surface cursor-pointer flex items-center justify-between">
+          Can I upload multiple products at once?
+          <span class="material-symbols-outlined text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+        </summary>
+        <p class="font-body-sm text-secondary mt-md">Currently products are assessed one at a time for maximum accuracy. Batch upload via CSV is planned for a future release.</p>
+      </details>
+      <details class="border border-outline-variant rounded-xl p-md group">
+        <summary class="font-label-md text-on-surface cursor-pointer flex items-center justify-between">
+          How is CO₂ savings calculated?
+          <span class="material-symbols-outlined text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+        </summary>
+        <p class="font-body-sm text-secondary mt-md">CO₂ savings are calculated using category-specific lifecycle coefficients. For example, reselling an electronic device saves approximately 80 kg CO₂ compared to manufacturing a new one. The actual figure is adjusted by product price, condition, and recommended action.</p>
+      </details>
+      <details class="border border-outline-variant rounded-xl p-md group">
+        <summary class="font-label-md text-on-surface cursor-pointer flex items-center justify-between">
+          Is my data secure?
+          <span class="material-symbols-outlined text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+        </summary>
+        <p class="font-body-sm text-secondary mt-md">Yes. All passwords are hashed using industry-standard algorithms. Data is stored locally in an encrypted SQLite database. In enterprise deployment, we support SOC2 Type II compliant cloud infrastructure.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="bg-surface-container rounded-xl p-2xl text-center">
+    <span class="material-symbols-outlined text-primary text-5xl mb-md">mail</span>
+    <h3 class="font-headline-md text-on-surface mb-sm">Still Need Help?</h3>
+    <p class="font-body-md text-secondary mb-lg">Our team is available 24/7 for enterprise customers.</p>
+    <a href="mailto:support@ecoloop.ai" class="px-xl py-md bg-primary-container text-on-primary-container font-headline-sm rounded-xl hover:opacity-90 transition-all shadow-md no-underline inline-block">Contact Support</a>
+  </section>
+</div>
+{% endblock %}

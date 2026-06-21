@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Messages — ReStore{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <h2 class="font-headline-lg text-headline-lg text-on-surface">Messages</h2>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-14rem)]">
+    <!-- Conversations List -->
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden flex flex-col">
+      <div class="p-5 border-b border-outline-variant">
+        <h3 class="font-headline-md text-headline-md text-on-surface">Inbox</h3>
+        <p class="font-label-sm text-label-sm text-on-surface-variant mt-1" id="unreadBadge"></p>
+      </div>
+      <div id="conversationsList" class="flex-1 overflow-y-auto custom-scrollbar divide-y divide-outline-variant">
+        <div class="p-8 text-center text-on-surface-variant">Loading...</div>
+      </div>
+    </div>
+
+    <!-- Messages Panel -->
+    <div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden flex flex-col">
+      <div class="p-5 border-b border-outline-variant flex items-center gap-4" id="chatHeader">
+        <p class="font-label-md text-label-md text-on-surface-variant">Select a conversation</p>
+      </div>
+      <div id="messagesPanel" class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-4">
+        <div class="text-center text-on-surface-variant py-16">
+          <span class="material-symbols-outlined text-5xl mb-3 block text-outline">forum</span>
+          <p class="font-body-md text-body-md">Select a conversation to view messages</p>
+        </div>
+      </div>
+      <div id="messageInput" class="hidden p-4 border-t border-outline-variant bg-surface-container-low">
+        <div class="flex gap-3">
+          <textarea id="newMessage" rows="2" maxlength="2000" placeholder="Type your message..."
+            class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-3 font-body-md text-on-surface focus:ring-1 focus:ring-primary outline-none resize-none"></textarea>
+          <button onclick="sendReply()" class="px-5 py-3 bg-primary text-on-primary font-label-md rounded-xl hover:opacity-90 self-end transition-opacity">
+            <span class="material-symbols-outlined">send</span>
+          </button>
+        </div>
+        <p class="font-label-sm text-label-sm text-on-surface-variant mt-2"><span id="charCount">0</span>/2000</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const currentUserId = {{ current_user.id }};
+let activeConvoId = null;
+let activeRecipientId = null;
+
+async function loadConversations() {
+  const data = await fetch('/api/messages/conversations').then(r => r.json());
+  const list = document.getElementById('conversationsList');
+
+  if (data.total_unread > 0) {
+    document.getElementById('unreadBadge').textContent = `${data.total_unread} unread`;
+  }
+
+  if (!data.conversations.length) {
+    list.innerHTML = '<div class="p-8 text-center text-on-surface-variant"><span class="material-symbols-outlined text-4xl mb-3 block text-outline">inbox</span><p class="font-body-md">No conversations yet</p><p class="font-label-sm mt-2">Start one from a marketplace listing!</p></div>';
+    return;
+  }
+
+  list.innerHTML = data.conversations.map(c => `
+    <button onclick="openConversation(${c.id}, ${c.other_user_id}, '${c.other_user_name.replace(/'/g, "\\'")}')" 
+      class="w-full text-left p-4 hover:bg-surface-container-low transition-colors ${activeConvoId === c.id ? 'bg-surface-container-low' : ''}">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-sm shrink-0">
+          ${c.other_user_name[0].toUpperCase()}
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between">
+            <p class="font-label-md text-on-surface font-bold truncate">${c.other_user_name}</p>
+            ${c.unread_count > 0 ? `<span class="w-5 h-5 bg-primary text-on-primary text-[10px] font-bold rounded-full flex items-center justify-center">${c.unread_count}</span>` : ''}
+          </div>
+          ${c.listing_title ? `<p class="font-label-sm text-primary truncate">Re: ${c.listing_title}</p>` : ''}
+          <p class="font-label-sm text-on-surface-variant truncate mt-0.5">${c.last_message}</p>
+        </div>
+      </div>
+    </button>
+  `).join('');
+}
+
+async function openConversation(convoId, recipientId, recipientName) {
+  activeConvoId = convoId;
+  activeRecipientId = recipientId;
+
+  document.getElementById('chatHeader').innerHTML = `
+    <div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-sm">${recipientName[0].toUpperCase()}</div>
+    <p class="font-label-md text-on-surface font-bold">${recipientName}</p>
+  `;
+  document.getElementById('messageInput').classList.remove('hidden');
+
+  const data = await fetch(`/api/messages/conversations/${convoId}`).then(r => r.json());
+  const panel = document.getElementById('messagesPanel');
+
+  if (!data.messages.length) {
+    panel.innerHTML = '<div class="text-center text-on-surface-variant py-10"><p class="font-body-md">No messages yet. Say hello!</p></div>';
+  } else {
+    panel.innerHTML = data.messages.map(m => {
+      const isMine = m.sender_id === currentUserId;
+      return `<div class="flex ${isMine ? 'justify-end' : 'justify-start'}">
+        <div class="max-w-[70%] px-4 py-3 rounded-2xl ${isMine ? 'bg-primary-container text-on-primary-container' : 'bg-surface-container text-on-surface'}">
+          <p class="font-body-md whitespace-pre-wrap">${m.content}</p>
+          <p class="font-label-sm opacity-60 mt-1 text-right">${new Date(m.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</p>
+        </div>
+      </div>`;
+    }).join('');
+    panel.scrollTop = panel.scrollHeight;
+  }
+
+  loadConversations();
+}
+
+async function sendReply() {
+  const input = document.getElementById('newMessage');
+  const content = input.value.trim();
+  if (!content || !activeRecipientId) return;
+
+  const res = await fetch('/api/messages/send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ recipient_id: activeRecipientId, content })
+  });
+
+  if (res.ok) {
+    input.value = '';
+    document.getElementById('charCount').textContent = '0';
+    openConversation(activeConvoId, activeRecipientId, document.querySelector('#chatHeader .font-label-md').textContent);
+  }
+}
+
+document.getElementById('newMessage').addEventListener('input', function() {
+  document.getElementById('charCount').textContent = this.value.length;
+});
+document.getElementById('newMessage').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendReply(); }
+});
+
+loadConversations();
+</script>
+{% endblock %}
